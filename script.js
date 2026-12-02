@@ -45,9 +45,10 @@ sections.forEach((section) => observer.observe(section));
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const visitedCities = [
-  { name: "Champaign", lat: 40.1164, lon: -88.2434, country: "united-states", color: "red", note: "since Aug 2024 lived here" },
+  { name: "Champaign", lat: 40.1164, lon: -88.2434, country: "united-states", color: "red", note: "Lived here from Aug 2024 to May 2026" },
   { name: "Chicago", lat: 41.8781, lon: -87.6298, country: "united-states", color: "orange", note: "multiple times since 2024" },
-  { name: "Evanston", lat: 42.0451, lon: -87.6877, country: "united-states", color: "orange", note: "multiple times since 2024" },
+  { name: "Evanston", lat: 42.0451, lon: -87.6877, country: "united-states", color: "red", note: "Lived here since Sept 2026" },
+  { name: "Milwaukee", lat: 43.0389, lon: -87.9065, country: "united-states", color: "blue", note: "Oct 2026" },
   { name: "Buffalo", lat: 42.8864, lon: -78.8784, country: "united-states", color: "blue", note: "July 2016" },
   { name: "Boston", lat: 42.3601, lon: -71.0589, country: "united-states", color: "blue", note: "July 2016" },
   { name: "New Haven", lat: 41.3083, lon: -72.9279, country: "united-states", color: "blue", note: "July 2016" },
