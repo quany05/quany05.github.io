@@ -87,7 +87,7 @@
           hardware/software integration.
         </p>
         <div class="intro-actions cv-actions">
-          <a class="button primary" href="assets/quan-yuan-cv.pdf?v=2">Open PDF CV</a>
+          <a class="button primary" href="assets/quan-yuan-cv.pdf?v=3">Open PDF CV</a>
           <a class="button ghost" href="mailto:quanyuan2028@u.northwestern.edu">Email</a>
         </div>
       </section>
@@ -97,14 +97,15 @@
         <article class="cv-entry">
           <div>
             <h3>Northwestern University</h3>
-            <p>B.S. in Computer Engineering, expected June 2028</p>
+            <p>B.S. in Computer Engineering, expected June 2028. Transferred from UIUC as a junior.</p>
           </div>
           <time>Sept 2026 - Jun 2028</time>
         </article>
         <article class="cv-entry">
           <div>
             <h3>University of Illinois Urbana-Champaign</h3>
-            <p>B.S. in Computer Engineering. Overall GPA: 3.94/4.0. Dean's List, James Scholar.</p>
+            <p>Undergraduate studies in Computer Engineering. Overall GPA: 3.94/4.0. Dean's List, James Scholar.</p>
+            <p>Relevant coursework includes Data Structures, Discrete Mathematics, Machine Learning, and Intro to Computer Vision.</p>
           </div>
           <time>Aug 2024 - May 2026</time>
         </article>
@@ -116,8 +117,9 @@
           <div>
             <h3>Undergraduate Research Assistant, Computer Vision & Graphics</h3>
             <p>
-              Built CUDA/PyTorch contribution-scoring and pruning pipelines for 3D Gaussian Splatting, integrating
-              GPU-side sorting and progressive filtering to reduce rendering cost while preserving visual quality.
+              Built a CUDA/PyTorch pipeline that scores Gaussians by their contribution to rendering. Implemented GPU
+              kernels that removed an average of 30% of Gaussians across 10 scenes, and integrated progressive filtering
+              that maintained comparable visual quality.
               Advisor: <a href="https://sadve.cs.illinois.edu/">Prof. Sarita Adve</a>.
             </p>
           </div>
@@ -125,7 +127,7 @@
         </article>
         <article class="cv-entry">
           <div>
-            <h3>Electrical Team Member, Illini Solar Car</h3>
+            <h3>Control Sub-lead, Electrical Team, Illini Solar Car</h3>
             <p>
               Upgraded brake and control systems with embedded C++ logic, designed and soldered custom PCBs for signal
               routing and power regulation, and helped integrate subsystems for the Formula Sun Grand Prix 2025 SOV
@@ -136,10 +138,11 @@
         </article>
         <article class="cv-entry">
           <div>
-            <h3>Undergraduate Grader, ECE 120 & ECE 220</h3>
+            <h3>Course Assistant, ECE 120 & ECE 220</h3>
             <p>
-              Graded C/C++ programming assignments, digital logic homework, quizzes, and exams while reviewing student
-              code for logic errors, inefficiencies, and optimization opportunities.
+              Held office hours and reviewed C/C++ submissions, helping students diagnose logic errors and improve code
+              efficiency. Helped write exam questions and graded programming assignments, digital logic homework,
+              quizzes, and midterms.
             </p>
           </div>
           <time>Sept 2025 - May 2026</time>
@@ -150,11 +153,25 @@
         <h2>Selected Projects</h2>
         <article class="cv-entry">
           <div>
+            <h3>MetaAgent | Configurable AI Workflow Platform</h3>
+            <p>
+              Developed features for a platform that turns natural-language requests into reusable AI workflows with
+              live progress updates. Implemented FastAPI endpoints, Pydantic validation, and PostgreSQL storage
+              through Supabase.
+              Built NDJSON progress streaming and React/TypeScript views, then verified that more than 2,400 events
+              across more than 100 workflow runs arrived without loss or duplication in a local benchmark.
+            </p>
+          </div>
+          <time>Jun 2026 - Aug 2026</time>
+        </article>
+        <article class="cv-entry">
+          <div>
             <h3><a href="https://github.com/quany05/Terraria_Inspired_Game">FPGA Terraria-Inspired Game</a></h3>
             <p>
               Developed a side-scrolling FPGA game using SystemVerilog, MicroBlaze C, AXI4-Lite, HDMI output, and USB
               keyboard input, with real-time rendering for tile maps, animated sprites, HUD elements, enemies, item
-              drops, and boss graphics. Selected for the ECE 385 Final Project Showcase.
+              drops, and boss graphics. Selected for the ECE 385 Final Project Showcase as one of approximately 13
+              projects out of more than 200 teams.
             </p>
           </div>
           <time>Feb 2026 - May 2026</time>
@@ -190,6 +207,8 @@
           <div class="skill-group">
             <h3>Software</h3>
             <div class="skill-cloud">
+              <span>Unix</span>
+              <span>Git</span>
               <span>KiCad</span>
               <span>MCUXpresso IDE</span>
               <span>Android Studio</span>
