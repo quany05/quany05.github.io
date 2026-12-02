@@ -115,9 +115,10 @@
           <div>
             <h3>Undergraduate Research Assistant, Computer Vision & Graphics</h3>
             <p>
-              Built a CUDA/PyTorch pipeline that scores Gaussians by their contribution to rendering. Implemented GPU
-              kernels that removed an average of 30% of Gaussians across 10 scenes, and integrated progressive filtering
-              that maintained comparable visual quality.
+              Built a CUDA/PyTorch pipeline to score each Gaussian's contribution using opacity, volume, and spatial
+              metrics. Implemented GPU kernels to sort and prune low-impact Gaussians, removing an average of 30%
+              across 10 3D scenes. Integrated progressive rendering that maintained comparable visual quality as
+              measured by PSNR, SSIM, and LPIPS.
               Advisor: <a href="https://sadve.cs.illinois.edu/">Prof. Sarita Adve</a>.
             </p>
           </div>
@@ -127,9 +128,10 @@
           <div>
             <h3>Control Sub-lead, Electrical Team, Illini Solar Car</h3>
             <p>
-              Upgraded brake and control systems with embedded C++ logic, designed and soldered custom PCBs for signal
-              routing and power regulation, and helped integrate subsystems for the Formula Sun Grand Prix 2025 SOV
-              Class winning team.
+              Debugged and refined embedded C++ logic to improve braking and control system reliability. Designed,
+              assembled, and soldered custom PCBs for signal routing, power regulation, and interface connections.
+              Worked with mechanical and electrical teams to integrate vehicle subsystems, contributing to first
+              place in the SOV Class at the 2025 Formula Sun Grand Prix.
             </p>
           </div>
           <time>Sept 2024 - Aug 2025</time>
@@ -140,7 +142,7 @@
             <p>
               Held office hours and reviewed C/C++ submissions, helping students diagnose logic errors and improve code
               efficiency. Helped write exam questions and graded programming assignments, digital logic homework,
-              quizzes, and midterms.
+              quizzes, and midterms using criteria refined with instructors and teaching assistants.
             </p>
           </div>
           <time>Sept 2025 - May 2026</time>
@@ -153,11 +155,12 @@
           <div>
             <h3>MetaAgent | Configurable AI Workflow Platform</h3>
             <p>
-              Developed features for a platform that turns natural-language requests into reusable AI workflows with
-              live progress updates. Implemented FastAPI endpoints, Pydantic validation, and PostgreSQL storage
-              through Supabase.
-              Built NDJSON progress streaming and React/TypeScript views, then verified that more than 2,400 events
-              across more than 100 workflow runs arrived without loss or duplication in a local benchmark.
+              Developed features for a platform that turns natural-language requests into reusable AI workflows.
+              Implemented FastAPI endpoints, Pydantic schemas, static validation, and configuration storage in
+              PostgreSQL via Supabase. Built NDJSON streaming and React/TypeScript views for live planning,
+              execution, and failure updates. In a local benchmark, verified that 2,400+ events across 100+
+              workflow runs arrived without loss or duplication. Added numerical checks against source-defined
+              thresholds and tolerances, and corrected planner routing and tool authorization to block unsupported runs.
             </p>
           </div>
           <time>Jun 2026 - Aug 2026</time>
@@ -166,24 +169,14 @@
           <div>
             <h3><a href="https://github.com/quany05/Terraria_Inspired_Game">FPGA Terraria-Inspired Game</a></h3>
             <p>
-              Developed a side-scrolling FPGA game using SystemVerilog, MicroBlaze C, AXI4-Lite, HDMI output, and USB
-              keyboard input, with real-time rendering for tile maps, animated sprites, HUD elements, enemies, item
-              drops, and boss graphics. Selected for the ECE 385 Final Project Showcase as one of approximately 13
-              projects out of more than 200 teams.
+              Implemented USB keyboard controls and C gameplay logic on MicroBlaze for movement, collision detection,
+              mining, block placement, inventory, and enemy and boss behavior. Built a real-time SystemVerilog
+              renderer with AXI4-Lite and HDMI output for scrolling tile maps, animated sprites, HUD elements, and
+              game screens. Selected for the ECE 385 Final Project Showcase as one of approximately 13 projects
+              from 200+ teams.
             </p>
           </div>
           <time>Feb 2026 - May 2026</time>
-        </article>
-        <article class="cv-entry">
-          <div>
-            <h3>Embedded System Projects Using STM32</h3>
-            <p>
-              Developed STM32-based embedded systems in C, including an OLED display game, Mecanum-wheel car, and
-              magnetic levitation system, integrating SPI/I2C communication, sensors, actuators, wireless control,
-              real-time display feedback, and custom PCBs.
-            </p>
-          </div>
-          <time>Sept 2023 - Aug 2024</time>
         </article>
       </section>
 
@@ -207,22 +200,11 @@
             <div class="skill-cloud">
               <span>Unix</span>
               <span>Git</span>
-              <span>KiCad</span>
               <span>MCUXpresso IDE</span>
               <span>Android Studio</span>
               <span>Keil uVision</span>
-              <span>Fusion 360</span>
               <span>Vivado</span>
               <span>Vitis</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <h3>Instrumentation</h3>
-            <div class="skill-cloud">
-              <span>Oscilloscope</span>
-              <span>Logic Analyzer</span>
-              <span>Digital Multimeter</span>
-              <span>Function Generator</span>
             </div>
           </div>
         </div>
