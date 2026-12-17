@@ -21,7 +21,8 @@
     <meta property="og:image" content="https://quany05.github.io/assets/travel-kamakura-aug-2026.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="styles.css?v=43" />
+    <link rel="stylesheet" href="styles.css?v=43" />
+    <link rel="stylesheet" href="globe.css?v=4" />
   </head>
   <body>
     <header class="site-header">
@@ -165,6 +166,76 @@
               <svg class="city-overlay" viewBox="0 0 1000 500" aria-label="Visited city markers" data-city-layer="world"></svg>
             </div>
             <p class="map-helper map-helper-below">Each dot has a story. Click a marker to zoom into that country.</p>
+          </section>
+
+          <section class="travel-globe" id="travel-globe" aria-labelledby="globe-title">
+            <div class="globe-stage">
+              <div class="globe-surface" tabindex="0" role="group" aria-label="Interactive 3D globe" aria-describedby="globe-help">
+                <canvas aria-hidden="true"></canvas>
+                <div class="globe-markers"></div>
+                <div class="globe-note" role="status" hidden>
+                  <div class="globe-photo"><img alt="" /></div>
+                  <div class="globe-caption">
+                    <strong></strong>
+                    <span class="globe-landmark"></span>
+                    <span class="globe-frequency"></span>
+                    <span class="globe-date"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="globe-heading">
+                <h3 id="globe-title">Travel globe</h3>
+                <span class="globe-count"></span>
+                <span class="globe-resolution" role="status"></span>
+              </div>
+              <time class="globe-utc" title="Daylight follows the Sun’s current position" aria-label="UTC time used for sunlight"></time>
+              <div class="globe-tools">
+                <button type="button" data-action="spin" aria-label="Pause rotation" title="Pause rotation">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="pause-icon"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="play-icon"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg>
+                </button>
+                <button type="button" data-action="reset" aria-label="Reset view" title="Reset view">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2.1 7"/></svg>
+                </button>
+                <button type="button" data-action="expand" aria-label="Expand globe" title="Expand globe" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="expand-icon"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5"/></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="shrink-icon"><path d="M4 9h5V4M15 4v5h5M20 15h-5v5M9 20v-5H4"/></svg>
+                </button>
+              </div>
+
+              <div class="globe-zoom">
+                <button type="button" data-action="in" aria-label="Zoom in" title="Zoom in">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+                </button>
+                <button type="button" data-action="out" aria-label="Zoom out" title="Zoom out">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+                </button>
+              </div>
+              <label class="globe-find">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 5 5"/></svg>
+                <select aria-label="Find a place on the globe">
+                  <option value="" disabled selected>Find a place</option>
+                </select>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </label>
+              <div class="globe-legend" aria-label="Marker colors">
+                <span><i class="legend-dot legend-dot-blue"></i>One visit</span>
+                <span><i class="legend-dot legend-dot-orange"></i>2+ visits</span>
+                <span><i class="legend-dot legend-dot-red"></i>Lived here</span>
+              </div>
+              <div class="globe-imagery" hidden>
+                <a href="https://cloudless.eox.at/" target="_blank" rel="noopener">EOxCloudless</a>
+                by <a href="https://eox.at/" target="_blank" rel="noopener">EOX IT Services GmbH</a>
+                <span>Contains modified Copernicus Sentinel data 2024</span>
+                · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+              </div>
+              <span class="globe-status" role="status">Loading globe…</span>
+            </div>
+            <p class="map-helper map-helper-below" id="globe-help">
+              Drag to rotate. Hover or tap for a photo, then select the marker to open the country map.
+              <a href="assets/landmarks/credits.html" target="_blank" rel="noopener">Photo credits</a>
+            </p>
           </section>
         </section>
       </div>
@@ -323,5 +394,8 @@
     </div>
 
     <script src="script.js?v=29"></script>
+    <script src="landmarks.js?v=2"></script>
+    <script src="globe-detail.js?v=1"></script>
+    <script src="globe.js?v=5"></script>
   </body>
 </html>
