@@ -4,6 +4,7 @@
   const canvas = surface.querySelector("canvas");
   const status = stage.querySelector(".globe-status");
   const clock = stage.querySelector(".globe-utc");
+  const heading = stage.querySelector(".globe-heading");
   const radians = Math.PI / 180;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -415,7 +416,7 @@
   function resize() {
     size.width = surface.clientWidth;
     size.height = surface.clientHeight;
-    size.header = clock.offsetTop + clock.offsetHeight + 6;
+    size.header = Math.max(clock.offsetTop + clock.offsetHeight, heading.offsetTop + heading.offsetHeight) + 6;
     size.ratio = Math.min(window.devicePixelRatio, 2);
     canvas.width = Math.round(size.width * size.ratio);
     canvas.height = Math.round(size.height * size.ratio);
@@ -557,6 +558,7 @@
   picker.addEventListener("change", () => {
     const pin = pins[Number(picker.value)];
     picker.selectedIndex = 0;
+    if (!renderer) return openCountryMap(pin.city, picker);
     surface.focus({ preventScroll: true });
     flyTo({ lat: pin.city.lat, lon: pin.city.lon, zoom: 1.8 }, pin);
   });
@@ -690,13 +692,15 @@
   async function loadGlobe() {
     try {
       renderer = await makeRenderer();
+      stage.classList.remove("unavailable");
       stage.classList.add("ready");
       status.hidden = true;
       refreshSunlight();
       resize();
     } catch (error) {
       console.error("Globe unavailable", error);
-      status.textContent = "The 3D globe couldn't load. Explore the same places on the map above.";
+      stage.classList.add("unavailable");
+      status.textContent = "The 3D globe couldn’t load. Pick a place to open its country map.";
     }
   }
 

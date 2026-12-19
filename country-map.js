@@ -251,31 +251,33 @@ const openCountryMap = (() => {
 
 // The original flat world map opens the same country view as the globe.
 const worldLayer = document.querySelector('[data-city-layer="world"]');
-const svgElement = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
-[...visitedCities].sort((a, b) => cityColorPriority[a.color] - cityColorPriority[b.color]).forEach(city => {
-  const marker = svgElement("g");
-  const x = (city.lon + 180) * 1000 / 360;
-  const y = (90 - city.lat) * 500 / 180;
-  marker.classList.add("city", "world-city", `city-${city.color}`);
-  marker.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
-  marker.setAttribute("role", "button");
-  marker.setAttribute("tabindex", "0");
-  marker.setAttribute("aria-label", `Open ${countryName[city.country]} map for ${city.name}`);
-  marker.setAttribute("aria-controls", "country-map-modal");
-  marker.setAttribute("aria-haspopup", "dialog");
-  const title = svgElement("title");
-  title.textContent = `${city.name} - ${city.note}`;
-  const hit = svgElement("circle");
-  hit.classList.add("city-hit");
-  hit.setAttribute("r", "8");
-  const dot = svgElement("circle");
-  dot.setAttribute("r", "3.8");
-  marker.append(title, hit, dot);
-  marker.addEventListener("click", () => openCountryMap(city, marker));
-  marker.addEventListener("keydown", event => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    openCountryMap(city, marker);
+if (worldLayer) {
+  const svgElement = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
+  [...visitedCities].sort((a, b) => cityColorPriority[a.color] - cityColorPriority[b.color]).forEach(city => {
+    const marker = svgElement("g");
+    const x = (city.lon + 180) * 1000 / 360;
+    const y = (90 - city.lat) * 500 / 180;
+    marker.classList.add("city", "world-city", `city-${city.color}`);
+    marker.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+    marker.setAttribute("role", "button");
+    marker.setAttribute("tabindex", "0");
+    marker.setAttribute("aria-label", `Open ${countryName[city.country]} map for ${city.name}`);
+    marker.setAttribute("aria-controls", "country-map-modal");
+    marker.setAttribute("aria-haspopup", "dialog");
+    const title = svgElement("title");
+    title.textContent = `${city.name} - ${city.note}`;
+    const hit = svgElement("circle");
+    hit.classList.add("city-hit");
+    hit.setAttribute("r", "8");
+    const dot = svgElement("circle");
+    dot.setAttribute("r", "3.8");
+    marker.append(title, hit, dot);
+    marker.addEventListener("click", () => openCountryMap(city, marker));
+    marker.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      openCountryMap(city, marker);
+    });
+    worldLayer.append(marker);
   });
-  worldLayer.append(marker);
-});
+}

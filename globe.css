@@ -69,12 +69,14 @@
 .globe-heading {
   top: var(--inset);
   left: var(--inset);
+  max-width: calc(100% - 2 * var(--inset) - 142px);
   pointer-events: none;
   text-shadow: 0 2px 8px #030c1c;
 }
 
 .globe-heading h3 {
   margin: 0;
+  text-wrap: balance;
   font-size: clamp(1.2rem, 3.3cqw, 1.65rem);
   line-height: 1.18;
   letter-spacing: -0.025em;
@@ -467,9 +469,30 @@
   font-size: 0.76rem;
 }
 
+#globe-help strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--navy-soft);
+  font-size: 1.06rem;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.globe-stage.unavailable .globe-find {
+  visibility: visible;
+  left: 50%;
+  top: calc(50% + 56px);
+  transform: translateX(-50%);
+}
+
+.globe-stage.unavailable + #globe-help span {
+  display: none;
+}
+
 #globe-help a {
   color: var(--navy-soft);
   margin-left: 0.5em;
+  white-space: nowrap;
 }
 
 @container (max-width: 540px) {
@@ -541,6 +564,10 @@ body.globe-expanded {
 }
 
 @container (max-width: 370px) {
+  .globe-heading {
+    max-width: calc(100% - 2 * var(--inset) - 118px);
+  }
+
   :is(.globe-stage, .country-header, .country-nav) button {
     width: 34px;
     height: 34px;

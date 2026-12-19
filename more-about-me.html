@@ -6,7 +6,7 @@
     <title>Quan (Ethan) Yuan | More About Me</title>
     <meta
       name="description"
-      content="Learn more about Quan (Ethan) Yuan through his interests in swimming, hiking, football, travel photography, and an interactive map of places he has visited."
+      content="Learn more about Quan (Ethan) Yuan through his interests in swimming, hiking, football, travel photography, and an interactive globe of the places he has visited."
     />
     <meta name="author" content="Quan (Ethan) Yuan" />
     <meta name="robots" content="index, follow" />
@@ -15,14 +15,14 @@
     <meta property="og:title" content="Quan (Ethan) Yuan | More About Me" />
     <meta
       property="og:description"
-      content="Sports, travel photography, and an interactive map of places visited by Quan (Ethan) Yuan."
+      content="Sports, travel photography, and an interactive travel globe by Quan (Ethan) Yuan."
     />
     <meta property="og:url" content="https://quany05.github.io/more-about-me.html" />
     <meta property="og:image" content="https://quany05.github.io/assets/travel-kamakura-aug-2026.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="stylesheet" href="styles.css?v=44" />
-    <link rel="stylesheet" href="globe.css?v=5" />
+    <link rel="stylesheet" href="globe.css?v=6" />
     <link rel="stylesheet" href="country-map.css?v=2" />
   </head>
   <body>
@@ -149,26 +149,6 @@
             </figure>
           </div>
 
-          <section class="travel-map" aria-labelledby="travel-map-title">
-            <div class="travel-map-header">
-              <h3 id="travel-map-title">Cities I have been to</h3>
-              <div class="map-legend" aria-label="City marker color legend">
-                <span><i class="legend-dot legend-dot-blue"></i>Blue: one visit</span>
-                <span><i class="legend-dot legend-dot-orange"></i>Orange: 2+ visits</span>
-                <span><i class="legend-dot legend-dot-red"></i>Red: long-term residence</span>
-              </div>
-            </div>
-
-            <div class="world-map-frame">
-              <svg class="world-map-img" viewBox="0 0 1000 500" aria-hidden="true">
-                <rect width="1000" height="500"></rect>
-                <image href="assets/world-natural-earth.svg?v=2" width="1000" height="500" preserveAspectRatio="none"></image>
-              </svg>
-              <svg class="city-overlay" viewBox="0 0 1000 500" aria-label="Visited city markers" data-city-layer="world"></svg>
-            </div>
-            <p class="map-helper map-helper-below">Each dot has a story. Click a marker to zoom into that country.</p>
-          </section>
-
           <section class="travel-globe" id="travel-globe" aria-labelledby="globe-title">
             <div class="globe-stage">
               <div class="globe-surface" tabindex="0" role="group" aria-label="Interactive 3D globe" aria-describedby="globe-help">
@@ -186,7 +166,7 @@
               </div>
 
               <div class="globe-heading">
-                <h3 id="globe-title">Travel globe</h3>
+                <h3 id="globe-title">Each dot has a story.</h3>
                 <span class="globe-count"></span>
                 <span class="globe-resolution" role="status"></span>
               </div>
@@ -234,13 +214,37 @@
               <span class="globe-status" role="status">Loading globe…</span>
             </div>
             <p class="map-helper map-helper-below" id="globe-help">
-              Drag to rotate. Hover or tap for a photo, then select the marker to open the country map.
+              <strong>I got the jet lag. You get the photos.</strong>
+              <span>Drag to spin. Hover or tap a dot for a preview, then select it to explore the country.</span>
               <a href="assets/landmarks/credits.html" target="_blank" rel="noopener">Photo credits</a>
             </p>
           </section>
         </section>
       </div>
     </main>
+
+    <!-- Optional flat map. Move the section out of this template to enable it again. -->
+    <template id="world-map-template">
+      <section class="travel-map" aria-labelledby="travel-map-title">
+        <div class="travel-map-header">
+          <h3 id="travel-map-title">Cities I have been to</h3>
+          <div class="map-legend" aria-label="City marker color legend">
+            <span><i class="legend-dot legend-dot-blue"></i>Blue: one visit</span>
+            <span><i class="legend-dot legend-dot-orange"></i>Orange: 2+ visits</span>
+            <span><i class="legend-dot legend-dot-red"></i>Red: long-term residence</span>
+          </div>
+        </div>
+
+        <div class="world-map-frame">
+          <svg class="world-map-img" viewBox="0 0 1000 500" aria-hidden="true">
+            <rect width="1000" height="500"></rect>
+            <image href="assets/world-natural-earth.svg?v=2" width="1000" height="500" preserveAspectRatio="none"></image>
+          </svg>
+          <svg class="city-overlay" viewBox="0 0 1000 500" aria-label="Visited city markers" data-city-layer="world"></svg>
+        </div>
+        <p class="map-helper map-helper-below">Each dot has a story. Click a marker to zoom into that country.</p>
+      </section>
+    </template>
 
     <dialog class="country-map-dialog" id="country-map-modal" aria-labelledby="country-map-title">
       <header class="country-header">
@@ -294,8 +298,8 @@
 
     <script src="script.js?v=30"></script>
     <script src="landmarks.js?v=3"></script>
-    <script src="country-map.js?v=2"></script>
+    <script src="country-map.js?v=3"></script>
     <script src="globe-detail.js?v=3"></script>
-    <script src="globe.js?v=8"></script>
+    <script src="globe.js?v=9"></script>
   </body>
 </html>
