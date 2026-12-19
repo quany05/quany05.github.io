@@ -311,13 +311,19 @@ Object.values(countryMapDefinitions).forEach((definition) => {
 
   const admin1Paths = adminBoundaryPaths(definition, crop);
 
+  // Include half a map on each side so taller or wider screens can show the surroundings.
   const mapSvg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 ${crop.mapHeight.toFixed(2)}" role="img" aria-label="${definition.title} map">
-  <rect width="100" height="${crop.mapHeight.toFixed(2)}" fill="#c6ecff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 ${(-crop.mapHeight / 2).toFixed(3)} 200 ${(crop.mapHeight * 2).toFixed(3)}" preserveAspectRatio="none" role="img" aria-label="${definition.title} map">
+  <defs>
+    <linearGradient id="land" gradientUnits="userSpaceOnUse" x2="30" y2="${crop.mapHeight.toFixed(2)}">
+      <stop stop-color="#21547b"/><stop offset="1" stop-color="#133455"/>
+    </linearGradient>
+  </defs>
   <style>
-    .neighbor-country { fill: #dedede; stroke: #707070; stroke-width: 0.12; stroke-linejoin: round; }
-    .target-country { fill: #ffffee; stroke: #666666; stroke-width: 0.24; stroke-linejoin: round; }
-    .admin1-boundary { fill: none; stroke: #777777; stroke-width: 0.10; stroke-linecap: round; stroke-linejoin: round; }
+    path { stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .neighbor-country { fill: #0d223b; stroke: #244361; stroke-width: 0.7; }
+    .target-country { fill: url(#land); stroke: #78b5de; stroke-width: 1.25; }
+    .admin1-boundary { fill: none; stroke: #91bcdf; stroke-opacity: 0.42; stroke-width: 0.8; stroke-linecap: round; }
   </style>
 ${paths}
 ${admin1Paths}

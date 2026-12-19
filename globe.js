@@ -44,17 +44,19 @@
     }`;
   const fragmentSource = `#version 300 es
     precision highp float;
+    precision highp sampler2D;
     uniform sampler2D dayMap;
     uniform sampler2D nightMap;
     uniform sampler2D clouds;
     uniform sampler2D regionMap;
     uniform vec4 regionBounds;
-    uniform float regionBlend;
     uniform sampler2D detailMap;
     uniform sampler2D previousMap;
     uniform vec4 detailBounds;
     uniform vec4 previousBounds;
-    uniform vec2 detailBlend;
+    uniform sampler2D extraMap;
+    uniform vec4 extraBounds;
+    uniform vec4 detailBlend;
     uniform vec2 center;
     uniform float radius;
     uniform float pixelRatio;
@@ -80,12 +82,12 @@
 
     // The regional imagery uses the same geographic projection as the globe.
     // Wrap longitude relative to the patch so a view can cross the date line.
-    vec4 satellite(vec4 base, vec2 uv, sampler2D photo, vec4 bounds, float weight) {
+    vec4 satellite(vec4 base, vec2 uv, sampler2D photo, vec4 bounds, float weight, float feather) {
       if (weight <= 0.0 || bounds.z <= 0.0) return base;
       vec2 local = vec2(fract(uv.x - bounds.x), uv.y - bounds.y) / bounds.zw;
       vec2 edge = min(local, 1.0 - local);
-      float mask = smoothstep(0.0, 0.045, min(edge.x, edge.y));
-      return mix(base, vec4(texture(photo, local).rgb, 1.0), weight * mask);
+      float mask = smoothstep(0.0, feather, min(edge.x, edge.y));
+      return mix(base, vec4(texture(photo, local, -0.28).rgb, 1.0), weight * mask);
     }
 
     void main() {
@@ -112,8 +114,8 @@
       vec2 uv = vec2(0.5 + (rotation.x + atan(normal.x, z)) / (2.0 * PI),
                      0.5 - asin(clamp(y, -1.0, 1.0)) / PI);
 
-      vec3 land = texture(dayMap, uv).rgb;
-      vec3 night = texture(nightMap, uv).rgb;
+      vec3 land = texture(dayMap, uv, -0.25).rgb;
+      vec3 night = texture(nightMap, uv, -0.25).rgb;
       float cloud = texture(clouds, uv).r;
       float incidence = dot(normal, sun);
       // Incidence is the sine of the solar elevation. Centre twilight on
@@ -128,9 +130,10 @@
       terrain = mix(terrain, vec3(0.94, 0.98, 1.0), cloud * 0.78);
       // Composite imagery before lighting. Alpha tracks the contribution of
       // the sharper maps, so coastlines and streets stay legible after dark.
-      vec4 ground = satellite(vec4(terrain, 0.0), uv, regionMap, regionBounds, regionBlend);
-      ground = satellite(ground, uv, previousMap, previousBounds, detailBlend.x);
-      ground = satellite(ground, uv, detailMap, detailBounds, detailBlend.y);
+      vec4 ground = satellite(vec4(terrain, 0.0), uv, regionMap, regionBounds, detailBlend.x, 0.06);
+      ground = satellite(ground, uv, previousMap, previousBounds, detailBlend.y, 0.07);
+      ground = satellite(ground, uv, detailMap, detailBounds, detailBlend.z, 0.08);
+      ground = satellite(ground, uv, extraMap, extraBounds, detailBlend.w, 0.075);
       float light = sqrt(max(0.0, incidence));
       vec3 daylight = ground.rgb * mix(0.56 + 0.54 * light, 0.74 + 0.34 * light, ground.a);
       vec3 lights = night * vec3(1.76, 1.28, 0.84) + vec3(0.0, 0.022, 0.067);
@@ -199,7 +202,7 @@
       gl.uniform1f(radius, size.radius * size.ratio);
       gl.uniform2f(center, size.x * size.ratio, canvas.height - size.y * size.ratio);
       gl.uniform1f(pixelRatio, size.ratio);
-      const settled = !flight && (!pointers.size || !dragged) && (!spinning || activePin);
+      const settled = !flight && !zoomMotion && (!pointers.size || !dragged) && (!spinning || activePin);
       detail.update(view, size, time, settled, reducedMotion.matches);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -209,7 +212,7 @@
 
   const markers = stage.querySelector(".globe-markers");
   const note = stage.querySelector(".globe-note");
-  const photo = note.querySelector("img");
+  const showPlace = createPlaceCard(note, schedule);
   const picker = stage.querySelector("select");
   const button = (action) => stage.querySelector(`[data-action="${action}"]`);
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -224,6 +227,7 @@
   let spinning = !reducedMotion.matches;
   let activePin;
   let flight;
+  let zoomMotion;
   let frame;
   let lastTime;
   let sunlight;
@@ -256,27 +260,6 @@
     picker.append(group);
   }
 
-  function visitDetails({ color, note }) {
-    if (color === "red") {
-      const dates = note.replace(/^Lived here from /, "").replace(" to ", " – ")
-        .replace(/^(Lived here )?since /, "Since ").replace(/ lived here$/, "");
-      return ["Lived here", dates];
-    }
-    if (note.startsWith("multiple times since ")) {
-      return ["2+ visits", note.replace("multiple times since ", "Since ")];
-    }
-    return [color === "orange" ? `${note.split(", ").length} visits` : "1 visit", note];
-  }
-
-  photo.addEventListener("load", () => {
-    photo.style.visibility = "visible";
-  });
-  photo.addEventListener("error", () => {
-    photo.parentElement.hidden = true;
-    note.classList.remove("portrait");
-    schedule();
-  });
-
   function highlight(pin) {
     if (pin === activePin) return;
     activePin?.dot.classList.remove("highlighted");
@@ -284,27 +267,7 @@
     note.hidden = !pin;
     if (pin) {
       pin.dot.classList.add("highlighted");
-      const { city } = pin;
-      const landmark = globeLandmarks[city.name];
-      const [frequency, dates] = visitDetails(city);
-      note.dataset.color = city.color;
-      note.querySelector("strong").textContent = city.name;
-      note.querySelector(".globe-landmark").textContent = landmark?.name || "";
-      note.querySelector(".globe-frequency").textContent = frequency;
-      note.querySelector(".globe-date").textContent = dates;
-      note.classList.toggle("portrait", Boolean(landmark?.portrait));
-      photo.parentElement.hidden = !landmark;
-      if (landmark) {
-        const src = `assets/landmarks/${landmark.image}`;
-        photo.alt = landmark.name;
-        photo.style.objectPosition = landmark.position || "";
-        if (photo.getAttribute("src") !== src || !photo.naturalWidth) {
-          photo.style.visibility = "hidden";
-          photo.src = src;
-          note.style.setProperty("--photo", `url("${src}")`);
-        }
-      }
-      const summary = [city.name, landmark?.name, frequency, dates].filter(Boolean).join(", ");
+      const summary = showPlace(pin.city);
       surface.setAttribute("aria-label", `${summary}. Press Enter for the country map.`);
     } else {
       surface.setAttribute("aria-label", "Interactive 3D globe");
@@ -427,13 +390,17 @@
     if (flight) {
       const progress = reducedMotion.matches ? 1 : clamp((time - flight.start) / 900, 0, 1);
       const ease = (1 - Math.cos(Math.PI * progress)) / 2;
-      for (const key of ["lat", "lon", "zoom"]) {
+      for (const key of ["lat", "lon"]) {
         view[key] = flight.from[key] + ease * (flight.to[key] - flight.from[key]);
       }
+      view.zoom = flight.from.zoom * (flight.to.zoom / flight.from.zoom) ** ease;
       if (progress >= 1) {
+        view.zoom = flight.to.zoom;
         highlight(flight.pin);
         flight = null;
       }
+    } else if (zoomMotion) {
+      advanceZoom(time);
     } else if (spinning && !activePin) {
       view.lon = (view.lon - dt * 0.0028 / Math.max(1, view.zoom)) % 360;
     }
@@ -442,7 +409,7 @@
     positionPins();
     button("in").disabled = view.zoom >= maxZoom;
     button("out").disabled = view.zoom <= minZoom;
-    if (flight || (spinning && !activePin)) schedule();
+    if (flight || zoomMotion || (spinning && !activePin)) schedule();
   }
 
   function resize() {
@@ -471,6 +438,7 @@
   }
 
   function stopMotion() {
+    zoomMotion = null;
     flight = null;
     setSpin(false);
     highlight(null);
@@ -484,10 +452,7 @@
     schedule();
   }
 
-  function anchorZoom(clientX, clientY, nextZoom) {
-    const rect = surface.getBoundingClientRect();
-    const x = clientX - rect.left - size.x;
-    const y = size.y - (clientY - rect.top);
+  function anchorZoom({ x, y }, nextZoom) {
     const r = size.baseRadius * view.zoom;
     const nextR = size.baseRadius * nextZoom;
     const d2 = x * x + y * y;
@@ -505,20 +470,62 @@
     view.lon += (offset(z, tilt) - offset(nextZ, view.lat * radians)) / radians;
   }
 
+  function applyZoom(zoom, anchor) {
+    if (anchor) anchorZoom(anchor, zoom);
+    view.zoom = zoom;
+  }
+
+  // A critically damped spring in log scale makes the same gesture feel
+  // equally fast at 1x and 100x. Integrate once per frame, not once per event.
+  function advanceZoom(time) {
+    const motion = zoomMotion;
+    const dt = clamp(time - motion.time, 0, 34);
+    motion.time = time;
+    const delta = Math.log(view.zoom / motion.target);
+    const k = motion.speed;
+    const decay = Math.exp(-k * dt);
+    const slope = motion.velocity + k * delta;
+    const next = (delta + slope * dt) * decay;
+    motion.velocity = (motion.velocity - k * slope * dt) * decay;
+    if (Math.abs(next) < 0.00015 || next * delta <= 0 || reducedMotion.matches) {
+      applyZoom(motion.target, motion.anchor);
+      zoomMotion = null;
+    } else {
+      applyZoom(motion.target * Math.exp(next), motion.anchor);
+    }
+  }
+
   function zoomBy(factor, clientX, clientY) {
+    if (factor === 1) return;
     flight = null;
-    setSpin(false);
-    const nextZoom = clamp(view.zoom * factor, minZoom, maxZoom);
-    if (nextZoom === view.zoom) return;
-    if (clientX !== undefined) anchorZoom(clientX, clientY, nextZoom);
-    view.zoom = nextZoom;
+    if (spinning) setSpin(false);
+    const target = clamp((zoomMotion?.target ?? view.zoom) * factor, minZoom, maxZoom);
+    let anchor;
+    if (clientX !== undefined) {
+      const rect = surface.getBoundingClientRect();
+      anchor = { x: clientX - rect.left - size.x, y: size.y - (clientY - rect.top) };
+    }
+    if (reducedMotion.matches || pointers.size === 2) {
+      // Pinch events already provide a continuous scale directly under the fingers.
+      zoomMotion = null;
+      applyZoom(target, anchor);
+    } else {
+      const velocity = zoomMotion?.velocity ?? 0;
+      zoomMotion = {
+        target, anchor,
+        speed: anchor ? 0.048 : 0.032,
+        velocity: velocity * (target - view.zoom) > 0 ? velocity : 0,
+        time: zoomMotion?.time ?? performance.now(),
+      };
+    }
     schedule();
   }
 
   function openCountry(pin) {
+    zoomMotion = null;
     setSpin(false);
     highlight(pin);
-    openModal(document.getElementById(countryModalId[pin.city.country]), surface);
+    openCountryMap(pin.city, surface);
   }
 
   function expand() {
@@ -539,6 +546,7 @@
     }
   }, true);
   button("spin").addEventListener("click", () => {
+    zoomMotion = null;
     flight = null;
     highlight(null);
     setSpin(!spinning);
@@ -556,6 +564,7 @@
   const pointers = new Map();
   let pinchCenter;
   let tappedPin;
+  let pendingOpen;
   let previewTap;
   let dragged;
   let hoveredPin;
@@ -580,6 +589,7 @@
 
   surface.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) return;
+    pendingOpen = null;
     tappedPin = pinAt(event);
     previewTap = event.pointerType === "touch" && tappedPin !== activePin;
     stopMotion();
@@ -625,11 +635,17 @@
   surface.addEventListener("pointerup", (event) => {
     if (!dragged && tappedPin) {
       if (previewTap) highlight(tappedPin);
-      else openCountry(tappedPin);
+      else pendingOpen = tappedPin;
     }
     pointers.delete(event.pointerId);
     tappedPin = null;
     schedule();
+  });
+  // On touch screens the browser sends a click after pointerup. Opening the
+  // dialog earlier can send that same tap to a different marker under it.
+  surface.addEventListener("click", () => {
+    if (pendingOpen) openCountry(pendingOpen);
+    pendingOpen = null;
   });
   surface.addEventListener("pointercancel", (event) => {
     pointers.delete(event.pointerId);
@@ -650,7 +666,7 @@
     const rect = pin?.dot.getBoundingClientRect();
     const x = rect ? rect.left + rect.width / 2 : event.clientX;
     const y = rect ? rect.top + rect.height / 2 : event.clientY;
-    zoomBy(Math.exp(-pixels * 0.002), x, y);
+    zoomBy(Math.exp(clamp(-pixels * 0.002, -0.65, 0.65)), x, y);
   }, { passive: false });
   surface.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && activePin && !activePin.dot.hidden) {

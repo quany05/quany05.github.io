@@ -21,8 +21,9 @@
     <meta property="og:image" content="https://quany05.github.io/assets/travel-kamakura-aug-2026.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="stylesheet" href="styles.css?v=43" />
-    <link rel="stylesheet" href="globe.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=44" />
+    <link rel="stylesheet" href="globe.css?v=5" />
+    <link rel="stylesheet" href="country-map.css?v=2" />
   </head>
   <body>
     <header class="site-header">
@@ -241,161 +242,60 @@
       </div>
     </main>
 
-    <div class="modal-backdrop" id="china-map-modal" aria-hidden="true">
-      <div class="modal-dialog country-map-dialog" role="dialog" aria-modal="true" aria-labelledby="china-map-title">
-        <button class="modal-close" type="button" aria-label="Close China map">&times;</button>
-        <div class="country-map-copy">
-          <h2 id="china-map-title">China</h2>
-          <div class="map-legend" aria-label="City marker color legend">
-            <span><i class="legend-dot legend-dot-blue"></i>Blue: one visit</span>
-            <span><i class="legend-dot legend-dot-orange"></i>Orange: 2+ visits</span>
-            <span><i class="legend-dot legend-dot-red"></i>Red: long-term residence</span>
-          </div>
-          <p class="map-helper country-map-helper">Hover or tap a marker to view the city, date, and note.</p>
-          <div class="country-map-frame">
-            <img class="country-map-img" src="assets/china-location-map.svg?v=6" alt="Blank map of China" />
-            <svg class="country-overlay" viewBox="0 0 100 68.75" role="img" aria-label="China map with visited city markers" data-city-layer="china"></svg>
-          </div>
+    <dialog class="country-map-dialog" id="country-map-modal" aria-labelledby="country-map-title">
+      <header class="country-header">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/>
+          <path d="M3 9h18M3 15h18"/>
+        </svg>
+        <h2 id="country-map-title"></h2>
+        <span class="country-count"></span>
+        <button class="country-close" type="button" aria-label="Close country map" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </header>
+
+      <div class="country-map-frame" role="group" aria-labelledby="country-map-title">
+        <div class="country-geography" aria-hidden="true">
+          <img class="country-map-img" alt="" />
+        </div>
+        <div class="country-markers"></div>
+        <span class="country-label" aria-hidden="true"></span>
+      </div>
+      <div class="globe-legend" aria-label="Marker colors">
+        <span><i class="legend-dot legend-dot-blue"></i>One visit</span>
+        <span><i class="legend-dot legend-dot-orange"></i>2+ visits</span>
+        <span><i class="legend-dot legend-dot-red"></i>Lived here</span>
+      </div>
+
+      <div class="country-note" role="status" aria-atomic="true">
+        <div class="globe-photo"><img alt="" /></div>
+        <div class="globe-caption">
+          <strong></strong>
+          <span class="globe-landmark"></span>
+          <span class="globe-frequency"></span>
+          <span class="globe-date"></span>
         </div>
       </div>
-    </div>
-
-    <div class="modal-backdrop" id="united-states-map-modal" aria-hidden="true">
-      <div class="modal-dialog country-map-dialog" role="dialog" aria-modal="true" aria-labelledby="united-states-map-title">
-        <button class="modal-close" type="button" aria-label="Close United States map">&times;</button>
-        <div class="country-map-copy">
-          <h2 id="united-states-map-title">United States</h2>
-          <div class="map-legend" aria-label="City marker color legend">
-            <span><i class="legend-dot legend-dot-blue"></i>Blue: one visit</span>
-            <span><i class="legend-dot legend-dot-orange"></i>Orange: 2+ visits</span>
-            <span><i class="legend-dot legend-dot-red"></i>Red: long-term residence</span>
-          </div>
-          <p class="map-helper country-map-helper">Hover or tap a marker to view the city, date, and note.</p>
-          <div class="country-map-frame">
-            <img class="country-map-img" src="assets/usa-location-map.svg?v=6" alt="Blank map of the United States" />
-            <svg class="country-overlay" viewBox="0 0 100 52.1" role="img" aria-label="United States map with visited city marker" data-city-layer="united-states"></svg>
-          </div>
-        </div>
+      <div class="country-nav">
+        <button type="button" data-step="-1" aria-label="Previous place">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+        <label class="globe-find">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 5 5"/></svg>
+          <select aria-label="Find a place in this country"></select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+        <button type="button" data-step="1" aria-label="Next place">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+        </button>
       </div>
-    </div>
+    </dialog>
 
-    <div class="modal-backdrop" id="canada-map-modal" aria-hidden="true">
-      <div class="modal-dialog country-map-dialog" role="dialog" aria-modal="true" aria-labelledby="canada-map-title">
-        <button class="modal-close" type="button" aria-label="Close Canada map">&times;</button>
-        <div class="country-map-copy">
-          <h2 id="canada-map-title">Canada</h2>
-          <div class="map-legend" aria-label="City marker color legend">
-            <span><i class="legend-dot legend-dot-blue"></i>Blue: one visit</span>
-            <span><i class="legend-dot legend-dot-orange"></i>Orange: 2+ visits</span>
-            <span><i class="legend-dot legend-dot-red"></i>Red: long-term residence</span>
-          </div>
-          <p class="map-helper country-map-helper">Hover or tap a marker to view the city, date, and note.</p>
-          <div class="country-map-frame">
-            <img class="country-map-img" src="assets/canada-location-map.svg?v=6" alt="Blank map of Canada" />
-            <svg class="country-overlay" viewBox="0 0 100 34.64" role="img" aria-label="Canada map with visited city markers" data-city-layer="canada"></svg>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal-backdrop" id="germany-map-modal" aria-hidden="true">
-      <div class="modal-dialog country-map-dialog" role="dialog" aria-modal="true" aria-labelledby="germany-map-title">
-        <button class="modal-close" type="button" aria-label="Close Germany map">&times;</button>
-        <div class="country-map-copy">
-          <h2 id="germany-map-title">Germany</h2>
-          <div class="map-legend" aria-label="City marker color legend">
-            <span><i class="legend-dot legend-dot-blue"></i>Blue: one visit</span>
-            <span><i class="legend-dot legend-dot-orange"></i>Orange: 2+ visits</span>
-            <span><i class="legend-dot legend-dot-red"></i>Red: long-term residence</span>
-          </div>
-          <p class="map-helper country-map-helper">Hover or tap a marker to view the city, date, and note.</p>
-          <div class="country-map-frame">
-            <img class="country-map-img" src="assets/germany-location-map.svg?v=6" alt="Blank map of Germany" />
-            <svg class="country-overlay" viewBox="0 0 100 80.39" role="img" aria-label="Germany map with visited city markers" data-city-layer="germany"></svg>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal-backdrop" id="france-map-modal" aria-hidden="true">
-      <div class="modal-dialog country-map-dialog" role="dialog" aria-modal="true" aria-labelledby="france-map-title">
-        <button class="modal-close" type="button" aria-label="Close France map">&times;</button>
-        <div class="country-map-copy">
-          <h2 id="france-map-title">France</h2>
-          <div class="map-legend" aria-label="City marker color legend">
-            <span><i class="legend-dot legend-dot-blue"></i>Blue: one visit</span>
-            <span><i class="legend-dot legend-dot-orange"></i>Orange: 2+ visits</span>
-            <span><i class="legend-dot legend-dot-red"></i>Red: long-term residence</span>
-          </div>
-          <p class="map-helper country-map-helper">Hover or tap a marker to view the city, date, and note.</p>
-          <div class="country-map-frame">
-            <img class="country-map-img" src="assets/france-location-map.svg?v=6" alt="Blank map of France" />
-            <svg class="country-overlay" viewBox="0 0 100 68.63" role="img" aria-label="France map with visited city markers" data-city-layer="france"></svg>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal-backdrop" id="monaco-map-modal" aria-hidden="true">
-      <div class="modal-dialog country-map-dialog" role="dialog" aria-modal="true" aria-labelledby="monaco-map-title">
-        <button class="modal-close" type="button" aria-label="Close Monaco map">&times;</button>
-        <div class="country-map-copy">
-          <h2 id="monaco-map-title">Monaco</h2>
-          <div class="map-legend" aria-label="City marker color legend">
-            <span><i class="legend-dot legend-dot-blue"></i>Blue: one visit</span>
-            <span><i class="legend-dot legend-dot-orange"></i>Orange: 2+ visits</span>
-            <span><i class="legend-dot legend-dot-red"></i>Red: long-term residence</span>
-          </div>
-          <p class="map-helper country-map-helper">Hover or tap a marker to view the city, date, and note.</p>
-          <div class="country-map-frame">
-            <img class="country-map-img" src="assets/monaco-location-map.svg?v=6" alt="Blank map of Monaco" />
-            <svg class="country-overlay" viewBox="0 0 100 67.86" role="img" aria-label="Monaco map with visited city marker" data-city-layer="monaco"></svg>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal-backdrop" id="italy-map-modal" aria-hidden="true">
-      <div class="modal-dialog country-map-dialog" role="dialog" aria-modal="true" aria-labelledby="italy-map-title">
-        <button class="modal-close" type="button" aria-label="Close Italy map">&times;</button>
-        <div class="country-map-copy">
-          <h2 id="italy-map-title">Italy</h2>
-          <div class="map-legend" aria-label="City marker color legend">
-            <span><i class="legend-dot legend-dot-blue"></i>Blue: one visit</span>
-            <span><i class="legend-dot legend-dot-orange"></i>Orange: 2+ visits</span>
-            <span><i class="legend-dot legend-dot-red"></i>Red: long-term residence</span>
-          </div>
-          <p class="map-helper country-map-helper">Hover or tap a marker to view the city, date, and note.</p>
-          <div class="country-map-frame">
-            <img class="country-map-img" src="assets/italy-location-map.svg?v=6" alt="Blank map of Italy" />
-            <svg class="country-overlay" viewBox="0 0 100 86.92" role="img" aria-label="Italy map with visited city markers" data-city-layer="italy"></svg>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal-backdrop" id="japan-map-modal" aria-hidden="true">
-      <div class="modal-dialog country-map-dialog" role="dialog" aria-modal="true" aria-labelledby="japan-map-title">
-        <button class="modal-close" type="button" aria-label="Close Japan map">&times;</button>
-        <div class="country-map-copy">
-          <h2 id="japan-map-title">Japan</h2>
-          <div class="map-legend" aria-label="City marker color legend">
-            <span><i class="legend-dot legend-dot-blue"></i>Blue: one visit</span>
-            <span><i class="legend-dot legend-dot-orange"></i>Orange: 2+ visits</span>
-            <span><i class="legend-dot legend-dot-red"></i>Red: long-term residence</span>
-          </div>
-          <p class="map-helper country-map-helper">Hover or tap a marker to view the city, date, and note.</p>
-          <div class="country-map-frame">
-            <img class="country-map-img" src="assets/japan-location-map.svg?v=2" alt="Blank map of Japan" />
-            <svg class="country-overlay" viewBox="0 0 100 92.50" role="img" aria-label="Japan map with visited city markers" data-city-layer="japan"></svg>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script src="script.js?v=29"></script>
-    <script src="landmarks.js?v=2"></script>
-    <script src="globe-detail.js?v=1"></script>
-    <script src="globe.js?v=5"></script>
+    <script src="script.js?v=30"></script>
+    <script src="landmarks.js?v=3"></script>
+    <script src="country-map.js?v=2"></script>
+    <script src="globe-detail.js?v=3"></script>
+    <script src="globe.js?v=8"></script>
   </body>
 </html>

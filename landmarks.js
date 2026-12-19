@@ -1,4 +1,4 @@
-// Local thumbnails for the travel globe. See assets/landmarks/credits.html for sources.
+// Local thumbnails for the travel globe and country maps. See assets/landmarks/credits.html for sources.
 const globeLandmarks = {
   "Champaign": { name: "UIUC Main Quad & Foellinger Auditorium", image: "champaign.webp?v=2" },
   "Chicago": { name: "Chicago Skyline & Adler Planetarium", image: "chicago.webp?v=2" },
@@ -80,3 +80,51 @@ const globeLandmarks = {
   "Florence": { name: "Florence Cathedral", image: "florence.webp" },
   "Rome": { name: "Colosseum", image: "rome.webp" },
 };
+
+function visitDetails({ color, note }) {
+  if (color === "red") {
+    const dates = note.replace(/^Lived here from /, "").replace(" to ", " – ")
+      .replace(/^(Lived here )?since /, "Since ").replace(/ lived here$/, "");
+    return ["Lived here", dates];
+  }
+  if (note.startsWith("multiple times since ")) {
+    return ["2+ visits", note.replace("multiple times since ", "Since ")];
+  }
+  return [color === "orange" ? `${note.split(", ").length} visits` : "1 visit", note];
+}
+
+// Both views use the same photo framing, visit counts and residence dates.
+function createPlaceCard(note, onPhotoError) {
+  const photo = note.querySelector("img");
+  photo.addEventListener("load", () => {
+    photo.style.visibility = "visible";
+  });
+  photo.addEventListener("error", () => {
+    photo.parentElement.hidden = true;
+    note.classList.remove("portrait");
+    onPhotoError?.();
+  });
+
+  return (city) => {
+    const landmark = globeLandmarks[city.name];
+    const [frequency, dates] = visitDetails(city);
+    note.dataset.color = city.color;
+    note.querySelector("strong").textContent = city.name;
+    note.querySelector(".globe-landmark").textContent = landmark?.name || "";
+    note.querySelector(".globe-frequency").textContent = frequency;
+    note.querySelector(".globe-date").textContent = dates;
+    note.classList.toggle("portrait", Boolean(landmark?.portrait));
+    photo.parentElement.hidden = !landmark;
+    if (landmark) {
+      const src = `assets/landmarks/${landmark.image}`;
+      photo.alt = landmark.name;
+      photo.style.objectPosition = landmark.position || "";
+      if (photo.getAttribute("src") !== src || !photo.naturalWidth) {
+        photo.style.visibility = "hidden";
+        photo.src = src;
+        note.style.setProperty("--photo", `url("${src}")`);
+      }
+    }
+    return [city.name, landmark?.name, frequency, dates].filter(Boolean).join(", ");
+  };
+}

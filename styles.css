@@ -873,8 +873,7 @@ body.modal-open {
   line-height: 1.2;
 }
 
-.about-section .map-helper,
-.country-map-copy .map-helper {
+.about-section .map-helper {
   margin: 10px 0 0;
   color: #5f6f7f;
   font-size: clamp(0.8rem, 1.1vw, 0.92rem);
@@ -886,10 +885,6 @@ body.modal-open {
   max-width: 760px;
   margin: 14px auto 0;
   text-align: center;
-}
-
-.country-map-copy .country-map-helper {
-  margin: -6px 0 14px;
 }
 
 .legend-dot {
@@ -978,117 +973,6 @@ body.modal-open {
 
 .city-blue circle {
   fill: #2f80ed;
-}
-
-.country-map-dialog {
-  width: min(920px, 100%);
-  background: #f8fcff;
-  color: #26313c;
-}
-
-.country-map-copy {
-  padding: clamp(22px, 4vw, 34px);
-}
-
-.country-map-copy h2 {
-  margin: 0 0 16px;
-  color: #26313c;
-  font-size: clamp(1.8rem, 4vw, 2.55rem);
-  line-height: 1.1;
-}
-
-.country-map-copy .map-legend {
-  justify-content: flex-start;
-  margin: -6px 0 16px;
-}
-
-.country-map-frame {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(69, 118, 147, 0.2);
-  border-radius: calc(var(--radius) - 2px);
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.48)),
-    repeating-linear-gradient(0deg, transparent 0 78px, rgba(8, 29, 54, 0.05) 78px 79px),
-    repeating-linear-gradient(90deg, transparent 0 78px, rgba(8, 29, 54, 0.05) 78px 79px),
-    #e8f5fb;
-}
-
-.country-map,
-.country-map-img,
-.geo-country-map-img,
-.country-overlay {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.geo-country-map-img {
-  background: #2f80b3;
-}
-
-.country-map-img,
-.geo-country-map-img {
-  position: relative;
-  z-index: 1;
-}
-
-.geo-country-map-img image {
-  pointer-events: none;
-}
-
-.country-overlay {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.modal-backdrop.open .country-overlay {
-  pointer-events: auto;
-}
-
-.modal-backdrop:not(.open) .country-overlay,
-.modal-backdrop:not(.open) .country-overlay * {
-  pointer-events: none;
-}
-
-.country-outline {
-  fill: #ffffff;
-  stroke: rgba(69, 118, 147, 0.34);
-  stroke-width: 3;
-  stroke-linejoin: round;
-}
-
-.country-detail {
-  fill: none;
-  stroke: rgba(69, 118, 147, 0.18);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.country-city {
-  cursor: default;
-}
-
-.city-label {
-  opacity: 0;
-  fill: #26313c;
-  font-size: 1.45px;
-  font-weight: 850;
-  paint-order: stroke fill;
-  pointer-events: none;
-  stroke: rgba(255, 255, 255, 0.95);
-  stroke-linejoin: round;
-  stroke-width: 0.42px;
-  transition: opacity 140ms ease;
-}
-
-.country-city:hover .city-label,
-.country-city.is-hovered .city-label,
-.country-city:focus-visible .city-label {
-  opacity: 1;
 }
 
 .cv-shell {

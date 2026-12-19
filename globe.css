@@ -4,10 +4,14 @@
   container-type: inline-size;
 }
 
-.globe-stage {
+.globe-stage,
+.country-map-dialog {
   --inset: clamp(14px, 3cqw, 26px);
   --glass: rgba(10, 27, 51, 0.75);
   --edge: 1px solid rgba(174, 212, 255, 0.25);
+}
+
+.globe-stage {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -179,7 +183,7 @@
   flex-direction: column;
 }
 
-.globe-stage button,
+:is(.globe-stage, .country-header, .country-nav) button,
 .globe-find {
   display: grid;
   place-items: center;
@@ -193,11 +197,11 @@
   backdrop-filter: blur(12px);
 }
 
-.globe-stage button {
+:is(.globe-stage, .country-header, .country-nav) button {
   width: 39px;
 }
 
-.globe-stage svg {
+:is(.globe-stage, .country-map-dialog) svg {
   width: 18px;
   height: 18px;
   fill: none;
@@ -208,18 +212,18 @@
   pointer-events: none;
 }
 
-.globe-stage button:hover:enabled,
+:is(.globe-stage, .country-header, .country-nav) button:hover:enabled,
 .globe-find:hover {
   background: rgba(33, 78, 117, 0.9);
   border-color: #88c5f0;
 }
 
-.globe-stage button:disabled {
+:is(.globe-stage, .country-header, .country-nav) button:disabled {
   opacity: 0.5;
   cursor: default;
 }
 
-.globe-stage button:focus-visible,
+:is(.globe-stage, .country-header, .country-nav) button:focus-visible,
 .globe-find:focus-within {
   outline: 2px solid #8adcff;
   outline-offset: 3px;
@@ -344,9 +348,9 @@
   box-shadow: 0 0 3px #031226, 0 0 10px var(--pin-color);
 }
 
-.globe-stage [data-color="blue"] { --pin-color: #2f80ed; }
-.globe-stage [data-color="orange"] { --pin-color: #f59e0b; }
-.globe-stage [data-color="red"] { --pin-color: #e84b4b; }
+:is(.globe-stage, .country-map-dialog) [data-color="blue"] { --pin-color: #2f80ed; }
+:is(.globe-stage, .country-map-dialog) [data-color="orange"] { --pin-color: #f59e0b; }
+:is(.globe-stage, .country-map-dialog) [data-color="red"] { --pin-color: #e84b4b; }
 
 .globe-pin[data-color="red"]::before,
 .globe-pin.highlighted::before {
@@ -537,7 +541,7 @@ body.globe-expanded {
 }
 
 @container (max-width: 370px) {
-  .globe-stage button {
+  :is(.globe-stage, .country-header, .country-nav) button {
     width: 34px;
     height: 34px;
   }
