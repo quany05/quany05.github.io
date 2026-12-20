@@ -9,6 +9,8 @@
   --inset: clamp(14px, 3cqw, 26px);
   --glass: rgba(10, 27, 51, 0.75);
   --edge: 1px solid rgba(174, 212, 255, 0.25);
+  --night-card: radial-gradient(ellipse at 108% 110%, #144a82, transparent 65%),
+    linear-gradient(135deg, #15375e, #071b35);
 }
 
 .globe-stage {
@@ -384,7 +386,7 @@
   overflow: hidden;
   border: var(--edge);
   border-radius: 14px;
-  background: #091c32f7;
+  background: var(--night-card);
   box-shadow: 0 8px 32px #0209198c;
   line-height: 1.3;
 }
@@ -642,9 +644,10 @@ body:has(.globe-dialog[open]) { overflow: hidden; }
   left: 10px;
   top: 10px;
   padding: 5px 9px;
-  background: #06162ee0;
+  background: linear-gradient(120deg, #173e75ed, #071734ed);
   backdrop-filter: blur(8px);
-  border: 1px solid #bfdcff5c;
+  border: 1px solid #bfdcff85;
+  box-shadow: 0 2px 8px #00122540;
   border-radius: 20px;
   color: #eff6ff;
   font-size: .72rem;
@@ -653,11 +656,11 @@ body:has(.globe-dialog[open]) { overflow: hidden; }
 }
 .place-sun::before {
   content: "";
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  box-shadow: inset 4px -2px #bfdfff;
-  transform: rotate(-22deg);
+  box-shadow: inset 5px -3px #caebff;
+  transform: rotate(-12deg);
 }
 [data-sun="day"] .place-sun {
   color: #623400;
@@ -666,8 +669,6 @@ body:has(.globe-dialog[open]) { overflow: hidden; }
   box-shadow: 0 2px 8px #1c3d5c36;
 }
 [data-sun="day"] .place-sun::before {
-  width: 14px;
-  height: 14px;
   background: radial-gradient(circle, #f4980a 39%, #fff8df 43% 54%, transparent 58%),
     repeating-conic-gradient(#d67a00 0deg 12deg, transparent 12deg 45deg);
   box-shadow: none;

@@ -7,9 +7,7 @@
   border: var(--edge);
   border-radius: 22px;
   color: #f2f8ff;
-  background:
-    radial-gradient(ellipse at 25% 22%, #12346177, transparent 62%),
-    linear-gradient(130deg, #061328, #030b1b);
+  background: var(--night-sky);
   box-shadow: 0 28px 100px #020919aa, inset 0 1px 0 #ffffff0c;
   overscroll-behavior: contain;
   color-scheme: dark;
@@ -102,16 +100,28 @@
   display: block;
 }
 
-.country-geography::after {
+.country-geography::after,
+[data-sun="night"] .country-geography::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("assets/globe-night.webp"), url("assets/globe-day.webp");
+  background-image: url("assets/globe-day.webp");
   background-size: var(--texture-size);
   background-position: var(--texture-position);
-  background-blend-mode: screen;
+}
+
+/* Preserve the terrain below a separate, warm layer of city lights. */
+[data-sun="night"] .country-geography::before {
   mix-blend-mode: luminosity;
-  opacity: var(--texture-opacity);
+  opacity: calc(var(--texture-opacity) * .68);
+}
+[data-sun="night"] .country-geography::after {
+  background-image: linear-gradient(#ffd17c, #ffae56), url("assets/globe-night.webp");
+  background-blend-mode: multiply;
+  background-size: 100% 100%, var(--texture-size);
+  filter: contrast(1.14) brightness(1.36);
+  mix-blend-mode: screen;
+  opacity: calc(var(--texture-opacity) * 1.76);
 }
 
 .country-map-frame::before {
@@ -232,7 +242,7 @@
   border: var(--edge);
   border-radius: 14px;
   overflow: hidden;
-  background: linear-gradient(165deg, #112d4c, #091c32);
+  background: var(--night-card);
 }
 
 .country-note .globe-photo {
@@ -408,6 +418,37 @@
   --ink: #f1f7ff;
   --navy: #091b32;
 }
+[data-sun="night"] :is(.country-map-frame, .country-note) {
+  border-color: #8dccff69;
+  box-shadow: 0 8px 26px #0108175e, 0 0 24px #398bff1a;
+}
+[data-sun="night"] .country-label {
+  background: #e6f5ff;
+  border-color: #fff;
+  color: #0a2e54;
+}
+[data-sun="night"] .country-city::before {
+  box-shadow: 0 0 0 1.5px #031127aa, 0 0 9px var(--pin-color);
+}
+[data-sun="night"] .country-city.highlighted::before {
+  box-shadow: 0 0 0 4px #031127b3, 0 0 14px var(--pin-color);
+}
+[data-sun="night"] :is(.country-header button, .country-nav button) {
+  background: linear-gradient(145deg, #1d5284bd, #091938d1);
+  border-color: #98cffe6b;
+  box-shadow: inset 0 1px #ffffff18;
+}
+[data-sun="night"] :is(.country-header button, .country-nav button):hover:enabled {
+  background: #245b8a;
+  border-color: #ace6ff;
+}
+[data-sun="night"] .country-nav .globe-find {
+  background: linear-gradient(130deg, #abeaff, #74bcff);
+  color: #052345;
+  border-color: #b8e4ff;
+  box-shadow: 0 2px 18px #3a97ee38;
+}
+[data-sun="night"] .country-nav .globe-find:hover { background: #cbf1ff; }
 .country-map-dialog[data-sun="day"] {
   color-scheme: light;
   --ink: #092d51;
@@ -442,9 +483,7 @@
     linear-gradient(#f4ffff18 1px, transparent 1px);
 }
 [data-sun="day"] .country-geography::after {
-  background-image: url("assets/globe-day.webp");
   filter: brightness(1.44) saturate(1.2);
-  mix-blend-mode: normal;
   opacity: calc(var(--texture-opacity) * 1.12);
 }
 [data-sun="day"] .country-connector,

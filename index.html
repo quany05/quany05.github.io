@@ -75,9 +75,9 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4" />
     <meta name="theme-color" content="#040d1d" />
     <script src="daylight.js?v=1"></script>
-    <link rel="stylesheet" href="styles.css?v=47" />
-    <link rel="stylesheet" href="globe.css?v=9" />
-    <link rel="stylesheet" href="country-map.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=48" />
+    <link rel="stylesheet" href="globe.css?v=10" />
+    <link rel="stylesheet" href="country-map.css?v=5" />
   </head>
   <body id="top">
     <header class="site-header">
@@ -386,11 +386,18 @@
 
     <div class="modal-backdrop" id="research-modal" aria-hidden="true">
       <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="research-modal-title">
-        <button class="modal-close" type="button" aria-label="Close research details">&times;</button>
+        <div class="modal-heading">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V14"/></svg>
+          <h2 id="research-modal-title">Computer Vision & Graphics Research</h2>
+          <button class="modal-close" type="button" aria-label="Close research details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+        </div>
         <img loading="lazy" class="modal-image" src="assets/3dgs-evaluation.jpg" width="1400" height="910" alt="Expanded 3D Gaussian Splatting evaluation screenshot" />
         <div class="modal-copy">
-          <h2 id="research-modal-title">Computer Vision & Graphics Research</h2>
-          <p class="detail-meta">Undergraduate Research Assistant | May 2025 - Aug 2025 | Advisor: <a href="https://sadve.cs.illinois.edu/">Prof. Sarita Adve</a></p>
+          <div class="detail-meta">
+            <strong>Undergraduate Research Assistant</strong>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>May 2025 - Aug 2025</span></span>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 4 12 0v-6M22 9v7"/></svg><span>Advisor: <a href="https://sadve.cs.illinois.edu/">Prof. Sarita Adve</a></span></span>
+          </div>
           <ul class="detail-list">
             <li>Built a CUDA/PyTorch pipeline to compute per-Gaussian contribution scores using opacity, volume, and spatial metrics for selective rendering.</li>
             <li>Implemented GPU kernels to sort Gaussians by contribution and prune low-impact points to minimize rasterization cost.</li>
@@ -402,11 +409,18 @@
 
     <div class="modal-backdrop" id="fpga-modal" aria-hidden="true">
       <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="fpga-modal-title">
-        <button class="modal-close" type="button" aria-label="Close FPGA project details">&times;</button>
+        <div class="modal-heading">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8c3 0 4 2 5 6l1 5a2.4 2.4 0 0 1-4 2l-3-3H9l-3 3a2.4 2.4 0 0 1-4-2l1-5c1-4 2-6 5-6ZM6 11h4M8 9v4m7-1h.2m2.5-2.5h.2"/></svg>
+          <h2 id="fpga-modal-title"><a href="https://github.com/quany05/Terraria_Inspired_Game">Terraria-Inspired FPGA Game</a></h2>
+          <button class="modal-close" type="button" aria-label="Close FPGA project details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+        </div>
         <img loading="lazy" class="modal-image" src="assets/fpga-modal.png" width="1600" height="1200" alt="Expanded Terraria-inspired FPGA game screenshot" />
         <div class="modal-copy">
-          <h2 id="fpga-modal-title"><a href="https://github.com/quany05/Terraria_Inspired_Game">Terraria-Inspired FPGA Game</a></h2>
-          <p class="detail-meta">FPGA | Feb 2026 - May 2026 | ECE 385 Final Project Showcase</p>
+          <div class="detail-meta">
+            <strong>FPGA</strong>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Feb 2026 - May 2026</span></span>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></svg><span>ECE 385 Final Project Showcase</span></span>
+          </div>
           <ul class="detail-list">
             <li>Developed a Terraria-inspired side-scrolling FPGA game using SystemVerilog, MicroBlaze C, AXI4-Lite, HDMI output, and USB keyboard input.</li>
             <li>Implemented real-time hardware rendering for scrolling backgrounds, tile maps, animated sprites, HUD elements, enemies, item drops, and boss graphics.</li>
@@ -418,11 +432,18 @@
 
     <div class="modal-backdrop" id="solar-modal" aria-hidden="true">
       <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="solar-modal-title">
-        <button class="modal-close" type="button" aria-label="Close solar car project details">&times;</button>
+        <div class="modal-heading">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 3-5h12l3 5v6H3v-6Zm0 0h18M6 15h2m8 0h2M5 18v2m14-2v2M12 2v2M7 3l1 1m9-1-1 1"/></svg>
+          <h2 id="solar-modal-title">Illini Solar Car Control Subsystems</h2>
+          <button class="modal-close" type="button" aria-label="Close solar car project details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+        </div>
         <img loading="lazy" class="modal-image" src="assets/solar-modal.png" width="1838" height="976" alt="Illini Solar Car team celebrating at the finish" />
         <div class="modal-copy">
-          <h2 id="solar-modal-title">Illini Solar Car Control Subsystems</h2>
-          <p class="detail-meta">Electrical Team Member | Sept 2024 - Aug 2025 | Formula Sun Grand Prix 2025 SOV Class Winner</p>
+          <div class="detail-meta">
+            <strong>Electrical Team Member</strong>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Sept 2024 - Aug 2025</span></span>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></svg><span>Formula Sun Grand Prix 2025 SOV Class Winner</span></span>
+          </div>
           <ul class="detail-list">
             <li>Improved brake and control system reliability by implementing and refining embedded C++ control logic.</li>
             <li>Designed, assembled, and soldered custom PCBs for signal routing, power regulation, and interface connections.</li>
@@ -434,11 +455,17 @@
 
     <div class="modal-backdrop" id="stm32-modal" aria-hidden="true">
       <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="stm32-modal-title">
-        <button class="modal-close" type="button" aria-label="Close STM32 project details">&times;</button>
+        <div class="modal-heading">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg>
+          <h2 id="stm32-modal-title">STM32 Project</h2>
+          <button class="modal-close" type="button" aria-label="Close STM32 project details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+        </div>
         <img loading="lazy" class="modal-image" src="assets/stm32-modal.png" width="1600" height="1200" alt="Expanded STM32 embedded systems project photo" />
         <div class="modal-copy">
-          <h2 id="stm32-modal-title">STM32 Project</h2>
-          <p class="detail-meta">Embedded Systems | Sept 2023 - Aug 2024</p>
+          <div class="detail-meta">
+            <strong>Embedded Systems</strong>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Sept 2023 - Aug 2024</span></span>
+          </div>
           <ul class="detail-list">
             <li>Built STM32-based embedded projects including an OLED game, Mecanum-wheel car, and magnetic levitation system.</li>
             <li>Programmed C control logic for sensors, motors, OLED display, wireless control, and actuator feedback.</li>
@@ -450,11 +477,17 @@
 
     <div class="modal-backdrop" id="radar-modal" aria-hidden="true">
       <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="radar-modal-title">
-        <button class="modal-close" type="button" aria-label="Close radar sensing system details">&times;</button>
+        <div class="modal-heading">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 10a10 10 0 1 1-7.7-7.8M18 12a6 6 0 1 1-6-6m0 6 8-8"/><circle cx="12" cy="12" r="1"/></svg>
+          <h2 id="radar-modal-title">Radar Sensing System</h2>
+          <button class="modal-close" type="button" aria-label="Close radar sensing system details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+        </div>
         <img loading="lazy" class="modal-image" src="assets/IMG_4055.HEIC.png" width="1800" height="1350" alt="Expanded radar sensing system hardware project photo" />
         <div class="modal-copy">
-          <h2 id="radar-modal-title">Radar Sensing System</h2>
-          <p class="detail-meta">Hardware Project | Sept 2024 - May 2025</p>
+          <div class="detail-meta">
+            <strong>Hardware Project</strong>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Sept 2024 - May 2025</span></span>
+          </div>
           <ul class="detail-list">
             <li>Built a radar sensing system using an ultrasonic sensor, stepper motor, analog circuits, and LED matrix visualization for distance mapping and obstacle detection.</li>
             <li>Designed digital logic and analog control circuits using flip-flops, decoders, counters, comparators, logic gates, and LM555 timers.</li>
