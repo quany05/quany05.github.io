@@ -225,7 +225,7 @@ h1, h2, h3 { margin: 0; line-height: 1.16; letter-spacing: -.035em; }
 .school { width: fit-content; color: var(--cyan); text-decoration: none; font-weight: 560; }
 .school:hover { text-decoration: underline; }
 
-.portrait {
+.profile-portrait {
   position: relative;
   display: block;
   width: 128px;
@@ -277,7 +277,7 @@ h1, h2, h3 { margin: 0; line-height: 1.16; letter-spacing: -.035em; }
 }
 
 .horizon, .orbits { display: block; position: absolute; width: 100%; height: 100%; pointer-events: none; }
-.horizon { mask-image: linear-gradient(90deg, transparent, #000 48%); }
+.horizon { background: url(assets/horizon.webp) center / cover no-repeat; mask-image: linear-gradient(90deg, transparent, #000 48%); }
 .orbits path { fill: none; stroke: url(#trail); stroke-width: .8; opacity: .52; }
 .orbits circle { fill: #b9e8ff; filter: drop-shadow(0 0 5px #4fc4ff); }
 .home-pin {
@@ -348,18 +348,68 @@ h1, h2, h3 { margin: 0; line-height: 1.16; letter-spacing: -.035em; }
 
 .pin-label small { display: block; color: #aedbff; font: .7rem/1.6 ui-monospace, monospace; }
 .home-pin:hover .pin-label { color: var(--cyan); border-color: var(--cyan); }
-.globe-link {
+.hero-inner .globe-link {
   position: absolute;
-  bottom: 9%;
+  bottom: 8%;
   right: 0;
-  min-height: 38px;
-  padding-inline: 14px;
-  font-size: .82rem;
-  background: #071832b0;
-  backdrop-filter: blur(14px);
+  display: flex;
+  gap: 18px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 24px;
+  border: 1px solid #9edbff7d;
+  background: linear-gradient(110deg, #12355ed9, #061934eb);
+  box-shadow: 0 12px 38px #000b2340, inset 0 1px #ffffff17;
+  backdrop-filter: blur(16px);
+  line-height: 1.4;
+  color: #f5fbff;
+  transition: transform .24s, box-shadow .24s, border-color .24s;
 }
 
-.globe-link svg:first-child { color: var(--cyan); width: 19px; height: 19px; }
+.globe-link strong { font-size: clamp(1.05rem, 1.42vw, 1.27rem); letter-spacing: -.025em; }
+.globe-link small { display: block; color: #c1e1ff; margin-top: 3px; font-size: .88rem; font-weight: 500; }
+.globe-link img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #7ed6ff, 0 0 17px #42afff99;
+}
+
+.globe-link .icon {
+  margin-left: 6px;
+  padding: 10px;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background: #a3e1ff;
+  color: #042044;
+  stroke-width: 2;
+}
+
+.hero-inner .globe-link:hover {
+  border-color: #b6ecff;
+  box-shadow: 0 10px 38px #059aff4f, inset 0 0 14px #2b9aff26;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner .globe-link:hover { transform: translateY(-4px); }
+  .globe-link .icon { transition: transform .24s; }
+  .globe-link:hover .icon { transform: translateX(3px); }
+}
+@media (max-width: 1100px) {
+  .hero-inner .globe-link { gap: 14px; border-radius: 20px; }
+  .globe-link img { width: 56px; height: 56px; }
+  .globe-link .icon { margin-left: 0; width: 34px; height: 34px; padding: 8px; }
+}
+@media (max-width: 760px) {
+  .hero-inner .globe-link { bottom: 20px; right: 0; left: 0; margin: auto; width: min(100%, 340px); }
+  .globe-link .icon { margin-left: auto; }
+}
+@media (max-width: 380px) {
+  .hero-inner .globe-link { gap: 10px; padding: 10px; bottom: 16px; }
+  .globe-link img { width: 48px; height: 48px; }
+  .globe-link strong { font-size: .94rem; }
+  .globe-link small { font-size: .79rem; }
+}
 
 .location-icon {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Z'/%3E%3C/svg%3E");
@@ -803,7 +853,7 @@ body.modal-open {
   gap: 25px;
 }
 
-.profile-panel .portrait { width: 158px; }
+.profile-panel .profile-portrait { width: 158px; }
 .profile-panel h2 { font-size: 1.75rem; }
 .profile-panel .profile-role {
   color: var(--copy);
@@ -1064,7 +1114,7 @@ body.modal-open {
   .brand { font-size: 1.14rem; gap: 9px; }
   .hero h1 { font-size: 5.15vw; }
   .hero-inner { padding-block: 46px 72px; }
-  .portrait { width: 111px; }
+  .profile-portrait { width: 111px; }
   .pin-label { left: 28px; bottom: 78px; padding: 9px 12px; }
   .sky-view { left: min(calc(50% - var(--sky) * .29), calc(100% - var(--sky) * .58333 - 175px)); }
   .pin-label::before { transform: rotate(96deg); width: 43px; }
@@ -1078,23 +1128,23 @@ body.modal-open {
     gap: 12px 24px;
     align-items: center;
   }
-  .profile-panel .portrait { grid-row: span 2; width: 132px; }
+  .profile-panel .profile-portrait { grid-row: span 2; width: 132px; }
   .profile-panel .profile-role { margin: 5px 0; }
 }
 
 @media (max-width: 760px) {
   :root { --gutter: max(20px, 5.5vw); }
-  .hero-inner { padding: 42px 0 clamp(260px, 68vw, 390px); }
+  .hero-inner { padding: 42px 0 clamp(298px, 78vw, 433px); }
   .hero h1 { font-size: clamp(1.85rem, 9vw, 3.5rem); margin: 18px 0 10px; }
   .hero .profile-role, .school { font-size: clamp(1.04rem, 4.3vw, 1.24rem); }
-  .portrait { width: 100px; padding: 3px; }
+  .profile-portrait { width: 100px; padding: 3px; }
   .profile-photo { border-width: 2px; }
   .contact-list { margin-top: 21px; gap: 10px; }
   .contact-list .email-link { margin: 0; padding: 0 16px; }
   .sky-view {
     --sky: clamp(540px, 150vw, 940px);
     top: auto;
-    bottom: calc(var(--sky) * -.11);
+    bottom: calc(var(--sky) * -.035);
     left: calc(50% - var(--sky) * .58);
   }
   .horizon { mask-image: none; }
@@ -1102,7 +1152,6 @@ body.modal-open {
   .pin-label { padding: 7px 11px; font-size: .8rem; left: 48px; bottom: 48px; }
   .pin-label small { font-size: .6rem; }
   .pin-label::before { width: 24px; transform: rotate(135deg); }
-  .globe-link { bottom: 20px; right: 0; font-size: .78rem; }
   .intro-copy, .section-block { padding-block: 40px; }
   .intro-copy h2, .section-heading h2 { font-size: 1.8rem; }
   .section-heading { margin-bottom: 24px; }
@@ -1112,7 +1161,7 @@ body.modal-open {
   .news-list li { gap: 5px; grid-template-columns: 1fr; }
   .cv-section, .about-section { padding-top: 30px; margin-top: 34px; }
   .profile-panel { grid-template-columns: auto minmax(0,1fr); gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 27px; }
-  .profile-panel .portrait { width: clamp(72px, 20vw, 110px); grid-row: auto; }
+  .profile-panel .profile-portrait { width: clamp(72px, 20vw, 110px); grid-row: auto; }
   .profile-panel h2 { font-size: clamp(1.12rem, 5vw, 1.56rem); }
   .profile-panel .profile-role { font-size: .87rem; line-height: 1.4; }
   .profile-panel .location { font-size: .8rem; }
@@ -1136,6 +1185,161 @@ body.modal-open {
   html { scroll-behavior: auto; }
   .beacon::after { animation: none; }
   .project-card { transition: none; }
+}
+
+.site-nav { margin-left: auto; }
+.sky-switch {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  margin-left: clamp(14px, 2vw, 30px);
+  border: var(--edge);
+  background: var(--glass);
+  border-radius: 999px;
+}
+
+.sky-switch button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 99px;
+  padding: 0;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 620;
+  transition: color .2s, background-color .2s;
+}
+
+.sky-switch button:first-child { width: 54px; }
+.sky-switch .icon { width: 19px; height: 19px; }
+.sky-switch button:hover { color: var(--ink); background: var(--line); }
+.sky-switch button[aria-pressed=true] {
+  background: #a0dbff;
+  color: #042143;
+  box-shadow: 0 2px 8px #007bff1f;
+}
+.credits-header { display: flex; align-items: center; justify-content: space-between; }
+.credits-header .sky-switch { margin-left: 4px; }
+
+@media (min-width: 1001px) and (max-width: 1250px) {
+  .site-nav { gap: clamp(12px, 1.55vw, 20px); font-size: .89rem; }
+  .site-nav .nav-cv::before { margin-right: 6px; }
+  .site-nav .nav-cta { padding-inline: 12px; }
+  .site-header .sky-switch { margin-left: 14px; }
+}
+@media (max-width: 1000px) {
+  .site-header .sky-switch { margin-left: auto; }
+  .nav-toggle { order: 2; margin-left: 12px; flex-shrink: 0; }
+}
+@media (max-width: 480px) {
+  .site-header { padding-inline: 16px; }
+  .brand { gap: 6px; font-size: 1.04rem; }
+  .brand-mark { width: 43px; }
+  .sky-switch button:first-child { width: 48px; }
+  .nav-toggle { margin-left: 8px; }
+}
+@media (max-width: 357px) {
+  .brand span { display: none; }
+}
+
+/* Daylight around the site. The globe and its local sunlight are independent. */
+@media screen {
+  :root[data-sky="day"] {
+    color-scheme: light;
+    --paper: #f4faff;
+    --ink: #0c2644;
+    --navy-soft: #133f68;
+    --copy: #334e6b;
+    --muted: #44617f;
+    --cyan: #065da0;
+    --line: #2054852e;
+    --edge: 1px solid #2b639c42;
+    --glass: #ffffffa6;
+  }
+
+  [data-sky="day"] body { background: linear-gradient(135deg, #f8fcff, var(--paper) 50%, #edf6ff); }
+  [data-sky="day"] body::before, [data-sky="day"] .hero::before { background: none; }
+  [data-sky="day"] a:hover { color: #003e77; }
+  [data-sky="day"] .site-header { background: #f5faffed; border-color: var(--line); }
+  [data-sky="day"] .site-nav .nav-cta { border-color: #4189bc80; color: var(--cyan); }
+  [data-sky="day"] :is(.site-nav .nav-cta, .button.ghost, .contact-list a:not(.email-link)):hover {
+    color: #003860;
+    background: #def1ff;
+    border-color: #398dc8;
+  }
+  [data-sky="day"] :is(.sky-switch button[aria-pressed=true], .button.primary, .contact-list .email-link) {
+    background: #095da7;
+    color: white;
+  }
+  [data-sky="day"] :is(.button.primary, .contact-list .email-link):hover { background: #08467b; }
+  [data-sky="day"] .hero {
+    background: radial-gradient(ellipse at 86% 0, #6bb5f6, transparent 62%),
+      linear-gradient(135deg, #ecf8ff, #bedfff);
+  }
+  [data-sky="day"] .hero::after {
+    background: linear-gradient(transparent 78%, var(--paper)),
+      linear-gradient(90deg, #eaf6ff73, transparent 58%);
+  }
+  [data-sky="day"] .hero .profile-role { color: #18395c; }
+  [data-sky="day"] .hero h1 span { color: #1163aa; }
+  [data-sky="day"] .profile-photo { border-color: #f6fbff; }
+  [data-sky="day"] .profile-portrait { box-shadow: 0 8px 26px #2466a82e; }
+  [data-sky="day"] .horizon { background-image: url(assets/horizon-day.webp); }
+  [data-sky="day"] .orbits path { stroke: #f3fcff; stroke-width: 1.2; opacity: .67; }
+  [data-sky="day"] .orbits circle { fill: white; }
+  [data-sky="day"] .pin-label {
+    background: #fffffff0;
+    color: var(--ink);
+    box-shadow: 0 4px 18px #04346138;
+  }
+  [data-sky="day"] .pin-label small { color: var(--cyan); }
+  [data-sky="day"] .pin-label::before { border-color: white; }
+  [data-sky="day"] .beacon { background: #0271ee; }
+  [data-sky="day"] .beacon::before { background: #0584eb40; border-color: white; }
+  [data-sky="day"] .hero-inner .globe-link {
+    color: #102c51;
+    border-color: white;
+    background: linear-gradient(105deg, #f8fcffeb, #e0f1fff0);
+    box-shadow: 0 9px 36px #083a783b, inset 0 1px white;
+  }
+  [data-sky="day"] .globe-link .icon { color: white; background: #085ea8; }
+  [data-sky="day"] .globe-link small { color: #295881; }
+  [data-sky="day"] :is(.intro-copy h2, .section-kicker, .cv-section h2, .about-section h2)::before {
+    background: #1780c8;
+    box-shadow: 0 0 0 4px #229dff20;
+  }
+  [data-sky="day"] .timeline-item::after { background: #eff8ff; }
+  [data-sky="day"] .timeline-item:first-child::after { background: var(--cyan); }
+  [data-sky="day"] .timeline-item::before { background: #4589c559; }
+  [data-sky="day"] :is(.interest-list li, .skill-cloud span) {
+    background: #e4f2ff;
+    border-color: #467fb536;
+    color: #1c5285;
+  }
+  [data-sky="day"] .cv-entry + .cv-entry { border-color: var(--line); }
+  [data-sky="day"] :is(.project-card, .modal-dialog) {
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 12px 36px #0e427114;
+  }
+  [data-sky="day"] :is(.project-copy h3, .modal-copy h2) { color: var(--ink); }
+  [data-sky="day"] :is(.project-copy p, .detail-list, .detail-meta) { color: var(--copy); }
+  [data-sky="day"] .project-card .tag { color: var(--cyan); }
+  [data-sky="day"] .modal-image { background: #e3effb; }
+  [data-sky="day"] .modal-backdrop { background: #1536527a; }
+  @media (max-width: 1000px) {
+    [data-sky="day"] .site-nav { background: #f5faff; box-shadow: 0 18px 44px #25527c3d; }
+  }
+  @media (max-width: 760px) {
+    [data-sky="day"] .hero::after { background: linear-gradient(transparent 77%, var(--paper)); }
+  }
 }
 
 @media print {

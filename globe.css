@@ -583,3 +583,87 @@ body.globe-expanded {
     font-size: 0.7rem;
   }
 }
+
+/* Homepage viewer. Keep its controls and star field independent of the site skin. */
+body:has(.globe-dialog[open]) { overflow: hidden; }
+.globe-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: #040c1b;
+  color: #f2f8ff;
+  color-scheme: dark;
+}
+.globe-dialog::backdrop { background: #040c1b; }
+.globe-dialog .travel-globe {
+  display: grid;
+  max-width: none;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  margin: 0;
+}
+.globe-dialog .globe-stage {
+  height: 100%;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+}
+.globe-dialog #globe-help {
+  --navy-soft: #cceaff;
+  border-top: var(--edge);
+  padding: 13px 18px max(13px, env(safe-area-inset-bottom));
+  margin: 0;
+  color: #a4bfda;
+  font-size: .87rem;
+  text-align: center;
+}
+.globe-dialog #globe-help strong { display: inline; font-size: inherit; margin-right: 8px; }
+.globe-stage [data-action="close"] { visibility: visible; }
+.globe-stage { color-scheme: dark; --ink: #f1f7ff; }
+@media (max-width: 700px) {
+  .globe-dialog #globe-help { font-size: .77rem; }
+  .globe-dialog #globe-help strong { display: none; }
+}
+@media (max-height: 510px) {
+  .globe-dialog #globe-help { padding-block: 5px; font-size: .73rem; }
+  .globe-dialog #globe-help strong { display: none; }
+}
+
+/* Each photo reports sunlight at its own coordinates, even in manual mode. */
+.place-sun {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  gap: 6px;
+  left: 10px;
+  top: 10px;
+  padding: 5px 9px;
+  background: #06162ee0;
+  backdrop-filter: blur(8px);
+  border: 1px solid #bfdcff5c;
+  border-radius: 20px;
+  color: #eff6ff;
+  font-size: .72rem;
+  font-weight: 630;
+  line-height: 1.25;
+}
+.place-sun::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 4px -2px #bfdfff;
+  transform: rotate(-22deg);
+}
+[data-sun="day"] .place-sun { color: #162f4b; background: #fffffff0; border-color: #ffffffc4; }
+[data-sun="day"] .place-sun::before { background: #ffb31d; box-shadow: 0 0 7px #ffb327a6; }
+.globe-note[data-sun="day"] { background: #f6fbfffa; border-color: #e6f6ff; }
+[data-sun="day"] .globe-caption { color: #395775; }
+[data-sun="day"] .globe-caption :is(strong, .globe-frequency) { color: #0e2b4c; }
+@media (max-width: 480px) {
+  .place-sun { top: 6px; left: 6px; padding: 4px 7px; font-size: .67rem; }
+}

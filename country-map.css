@@ -402,3 +402,54 @@
     grid-template-rows: auto clamp(176px, 94dvh - 118px, 398px) auto;
   }
 }
+
+/* Embedded SVG maps use the dialog's color scheme, independent of the page. */
+.country-map-dialog {
+  --ink: #f1f7ff;
+  --navy: #091b32;
+}
+.country-map-dialog[data-sun="day"] {
+  color-scheme: light;
+  --ink: #0c2b4c;
+  --navy: #f5faff;
+  --edge: 1px solid #719bbe57;
+  --glass: #ffffffbd;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 30% 0, #d9efff, transparent 70%),
+    linear-gradient(130deg, #edf8ff, #f9fcff);
+}
+.country-map-dialog[data-sun="day"]::backdrop { background: #0d263e88; }
+[data-sun="day"] .country-header > svg { color: #0866ab; }
+[data-sun="day"] .country-count { color: #365e7c; }
+[data-sun="day"] .country-map-frame {
+  background: radial-gradient(ellipse, #a1d4ef, #c3e6fb);
+  border-color: #2c709c40;
+}
+[data-sun="day"] .country-map-frame::before {
+  box-shadow: inset 0 0 44px #12548321;
+  background-image: linear-gradient(90deg, #1d57910a 1px, transparent 1px),
+    linear-gradient(#1d57910a 1px, transparent 1px);
+}
+[data-sun="day"] .country-geography::after {
+  background-image: url("assets/globe-day.webp");
+  mix-blend-mode: multiply;
+  opacity: calc(var(--texture-opacity) * .68);
+}
+[data-sun="day"] .country-connector,
+[data-sun="day"] .country-leader { background: #134e78b0; box-shadow: none; }
+[data-sun="day"] .country-label {
+  color: #102f52;
+  background: #fffffff5;
+  box-shadow: 0 3px 12px #092e5845;
+}
+[data-sun="day"] .country-city::before { box-shadow: 0 1px 5px #062e576b; }
+[data-sun="day"] .country-city.highlighted::before { outline-color: #124e82; }
+[data-sun="day"] .globe-legend { color: #284b6b; text-shadow: none; }
+[data-sun="day"] .country-note { background: #ffffffeb; }
+[data-sun="day"] .globe-frequency { border-color: #235b8c38; }
+[data-sun="day"] :is(.country-header button, .country-nav button, .globe-find):hover {
+  background: #d8eeff;
+  border-color: #468ec4;
+}
+[data-sun="day"] :is(.country-header button, .country-nav button, .country-city):focus-visible,
+[data-sun="day"] .globe-find:focus-within { outline-color: #0861ad; }

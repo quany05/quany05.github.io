@@ -96,6 +96,7 @@ function visitDetails({ color, note }) {
 // Both views use the same photo framing, visit counts and residence dates.
 function createPlaceCard(note, onPhotoError) {
   const photo = note.querySelector("img");
+  const view = note.closest(".country-map-dialog") || note;
   photo.addEventListener("load", () => {
     photo.style.visibility = "visible";
   });
@@ -106,6 +107,7 @@ function createPlaceCard(note, onPhotoError) {
   });
 
   return (city) => {
+    daylight.lightPlace(view, city);
     const landmark = globeLandmarks[city.name];
     const [frequency, dates] = visitDetails(city);
     note.dataset.color = city.color;

@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Travel globe photo credits | Quan (Ethan) Yuan</title>
-    <link rel="stylesheet" href="../../styles.css?v=45" />
+    <meta name="theme-color" content="#040d1d" />
+    <script src="../../daylight.js?v=1"></script>
+    <link rel="stylesheet" href="../../styles.css?v=46" />
     <style>
       main { max-width: 880px; margin: auto; padding: 3rem 5% 5rem; }
       ul { padding: 0; list-style: none; }
@@ -13,7 +15,18 @@
   </head>
   <body class="credits">
     <main>
-      <a href="../../more-about-me.html#travel-globe">← Travel globe</a>
+      <div class="credits-header">
+        <a href="../../more-about-me.html#travel-globe">← Travel globe</a>
+        <div class="sky-switch" role="group" aria-label="Page appearance">
+          <button type="button" data-sky-mode="auto" title="Auto · Follow daylight in Evanston, IL" aria-label="Auto, follow daylight in Evanston">Auto</button>
+          <button type="button" data-sky-mode="day" title="Day" aria-label="Day">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          </button>
+          <button type="button" data-sky-mode="night" title="Night" aria-label="Night">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+          </button>
+        </div>
+      </div>
       <h1>Photo credits</h1>
       <h2>Satellite imagery</h2>
       <p>Daylight follows the current UTC time using the <a href="https://aa.usno.navy.mil/faq/sun_approx">U.S. Naval Observatory’s solar position calculation</a>. The globe uses NASA Blue Marble imagery and cloud cover. City lights are based on NASA’s <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">2016 Black Marble composite</a>. The clouds and city lights are historical images.</p>

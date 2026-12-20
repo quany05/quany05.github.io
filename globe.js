@@ -8,24 +8,6 @@
   const radians = Math.PI / 180;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
-  // US Naval Observatory solar coordinates: https://aa.usno.navy.mil/faq/sun_approx
-  // J2000 starts at noon UTC. Right ascension minus mean longitude supplies
-  // the equation-of-time correction to the longitude of local solar noon.
-  function subsolarPoint(utc) {
-    const days = (utc - Date.UTC(2000, 0, 1, 12)) / 86400000;
-    const anomaly = (357.529 + 0.98560028 * days) * radians;
-    const mean = (280.459 + 0.98564736 * days) * radians;
-    const ecliptic = mean + radians * (1.915 * Math.sin(anomaly) + 0.020 * Math.sin(2 * anomaly));
-    const tilt = (23.439 - 0.00000036 * days) * radians;
-    const ascension = Math.atan2(Math.cos(tilt) * Math.sin(ecliptic), Math.cos(ecliptic));
-    const declination = Math.asin(Math.sin(tilt) * Math.sin(ecliptic));
-    return {
-      longitude: ascension - mean - (days % 1) * 2 * Math.PI,
-      north: Math.sin(declination),
-      parallel: Math.cos(declination)
-    };
-  }
-
   // Both sunlight and markers rotate with the Earth, including when tilted.
   function project(point, longitude, sinTilt, cosTilt) {
     const forward = point.parallel * Math.cos(longitude);
@@ -251,7 +233,9 @@
   markers.append(...pins.map((pin) => pin.dot));
 
   const countries = [...new Set(visitedCities.map((city) => city.country))].sort();
-  stage.querySelector(".globe-count").textContent = `${pins.length} places · ${countries.length} countries`;
+  for (const count of document.querySelectorAll(".globe-count, .travel-count")) {
+    count.textContent = `${pins.length} places · ${countries.length} countries`;
+  }
   for (const country of countries) {
     const group = document.createElement("optgroup");
     group.label = countryName[country];
@@ -375,7 +359,7 @@
     clearTimeout(solarTimer);
     if (!renderer || !inView || document.hidden) return;
     const now = Date.now();
-    sunlight = subsolarPoint(now);
+    sunlight = daylight.subsolarPoint(now);
     const iso = new Date(now).toISOString();
     clock.dateTime = iso;
     clock.textContent = iso.slice(11, 16) + " UTC";
@@ -540,7 +524,7 @@
     if (!expanded) stage.scrollIntoView({ block: "center", behavior: "instant" });
   }
 
-  button("expand").addEventListener("click", expand);
+  button("expand")?.addEventListener("click", expand);
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && stage.classList.contains("is-expanded") && !document.body.classList.contains("modal-open")) {
       expand();

@@ -22,7 +22,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4" />
     <meta name="theme-color" content="#040d1d" />
-    <link rel="stylesheet" href="styles.css?v=45" />
+    <script src="daylight.js?v=1"></script>
+    <link rel="stylesheet" href="styles.css?v=46" />
   </head>
   <body id="top">
     <header class="site-header">
@@ -45,11 +46,20 @@
         <a href="cv.html" aria-current="page" class="nav-cv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg>CV</a>
         <a href="more-about-me.html" class="nav-cta">More About Me <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </nav>
+      <div class="sky-switch" role="group" aria-label="Page appearance">
+        <button type="button" data-sky-mode="auto" title="Auto · Follow daylight in Evanston, IL" aria-label="Auto, follow daylight in Evanston">Auto</button>
+        <button type="button" data-sky-mode="day" title="Day" aria-label="Day">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button type="button" data-sky-mode="night" title="Night" aria-label="Night">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        </button>
+      </div>
     </header>
 
     <main class="cv-page-shell">
       <aside class="profile-panel" aria-label="Profile">
-        <span class="portrait">
+        <span class="profile-portrait">
           <img class="profile-photo" src="assets/quan-yuan-photo-kyoto.jpg" alt="Quan (Ethan) Yuan portrait" />
         </span>
         <div class="profile-copy">

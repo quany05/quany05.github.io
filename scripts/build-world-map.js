@@ -324,6 +324,11 @@ Object.values(countryMapDefinitions).forEach((definition) => {
     .neighbor-country { fill: #0d223b; stroke: #244361; stroke-width: 0.7; }
     .target-country { fill: url(#land); stroke: #78b5de; stroke-width: 1.25; }
     .admin1-boundary { fill: none; stroke: #91bcdf; stroke-opacity: 0.42; stroke-width: 0.8; stroke-linecap: round; }
+    @media (prefers-color-scheme: light) {
+      .neighbor-country { fill: #cddfdc; stroke: #83acae; }
+      .target-country { fill: #eef4db; stroke: #468494; }
+      .admin1-boundary { stroke: #4c7282; stroke-opacity: 0.65; }
+    }
   </style>
 ${paths}
 ${admin1Paths}

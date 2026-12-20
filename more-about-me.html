@@ -22,9 +22,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4" />
     <meta name="theme-color" content="#040d1d" />
-    <link rel="stylesheet" href="styles.css?v=45" />
-    <link rel="stylesheet" href="globe.css?v=7" />
-    <link rel="stylesheet" href="country-map.css?v=2" />
+    <script src="daylight.js?v=1"></script>
+    <link rel="stylesheet" href="styles.css?v=46" />
+    <link rel="stylesheet" href="globe.css?v=8" />
+    <link rel="stylesheet" href="country-map.css?v=3" />
     <link rel="preload" as="image" href="assets/globe-day.webp" fetchpriority="high" />
     <link rel="preload" as="image" href="assets/globe-night.webp" fetchpriority="high" />
     <link rel="preload" as="image" href="assets/globe-clouds.webp" fetchpriority="high" />
@@ -50,11 +51,20 @@
         <a href="cv.html" class="nav-cv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg>CV</a>
         <a href="more-about-me.html" aria-current="page" class="nav-cta">More About Me <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </nav>
+      <div class="sky-switch" role="group" aria-label="Page appearance">
+        <button type="button" data-sky-mode="auto" title="Auto · Follow daylight in Evanston, IL" aria-label="Auto, follow daylight in Evanston">Auto</button>
+        <button type="button" data-sky-mode="day" title="Day" aria-label="Day">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button type="button" data-sky-mode="night" title="Night" aria-label="Night">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        </button>
+      </div>
     </header>
 
     <main class="about-page-shell">
       <aside class="profile-panel" aria-label="Profile">
-        <span class="portrait">
+        <span class="profile-portrait">
           <img class="profile-photo" src="assets/quan-yuan-photo-kyoto.jpg" alt="Quan (Ethan) Yuan portrait" />
         </span>
         <div class="profile-copy">
@@ -142,76 +152,7 @@
             </figure>
           </div>
 
-          <section class="travel-globe" id="travel-globe" aria-labelledby="globe-title">
-            <div class="globe-stage">
-              <div class="globe-surface" tabindex="0" role="group" aria-label="Interactive 3D globe" aria-describedby="globe-help">
-                <canvas aria-hidden="true"></canvas>
-                <div class="globe-markers"></div>
-                <div class="globe-note" role="status" hidden>
-                  <div class="globe-photo"><img alt="" /></div>
-                  <div class="globe-caption">
-                    <strong></strong>
-                    <span class="globe-landmark"></span>
-                    <span class="globe-frequency"></span>
-                    <span class="globe-date"></span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="globe-heading">
-                <h3 id="globe-title">Travel Globe</h3>
-                <span class="globe-count"></span>
-                <span class="globe-resolution" role="status"></span>
-              </div>
-              <time class="globe-utc" title="Daylight follows the Sun’s current position" aria-label="UTC time used for sunlight"></time>
-              <div class="globe-tools">
-                <button type="button" data-action="spin" aria-label="Pause rotation" title="Pause rotation">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" class="pause-icon"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" class="play-icon"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg>
-                </button>
-                <button type="button" data-action="reset" aria-label="Reset view" title="Reset view">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2.1 7"/></svg>
-                </button>
-                <button type="button" data-action="expand" aria-label="Expand globe" title="Expand globe" aria-expanded="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" class="expand-icon"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5"/></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" class="shrink-icon"><path d="M4 9h5V4M15 4v5h5M20 15h-5v5M9 20v-5H4"/></svg>
-                </button>
-              </div>
-
-              <div class="globe-zoom">
-                <button type="button" data-action="in" aria-label="Zoom in" title="Zoom in">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
-                </button>
-                <button type="button" data-action="out" aria-label="Zoom out" title="Zoom out">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
-                </button>
-              </div>
-              <label class="globe-find">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 5 5"/></svg>
-                <select aria-label="Find a place on the globe">
-                  <option value="" disabled selected>Find a place</option>
-                </select>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </label>
-              <div class="globe-legend" aria-label="Marker colors">
-                <span><i class="legend-dot legend-dot-blue"></i>One visit</span>
-                <span><i class="legend-dot legend-dot-orange"></i>2+ visits</span>
-                <span><i class="legend-dot legend-dot-red"></i>Lived here</span>
-              </div>
-              <div class="globe-imagery" hidden>
-                <a href="https://cloudless.eox.at/" target="_blank" rel="noopener">EOxCloudless</a>
-                by <a href="https://eox.at/" target="_blank" rel="noopener">EOX IT Services GmbH</a>
-                <span>Contains modified Copernicus Sentinel data 2024</span>
-                · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
-              </div>
-              <span class="globe-status" role="status">Loading globe…</span>
-            </div>
-            <p class="map-helper map-helper-below" id="globe-help">
-              <strong>Each dot has a story…</strong>
-              <span>Drag to spin. Hover or tap a dot for a preview, then select it to explore the country.</span>
-              <a href="assets/landmarks/credits.html" target="_blank" rel="noopener">Photo credits</a>
-            </p>
-          </section>
+          <section class="travel-globe" id="travel-globe" aria-labelledby="globe-title"></section>
         </section>
       </div>
     </main>
@@ -244,60 +185,11 @@
       </section>
     </template>
 
-    <dialog class="country-map-dialog" id="country-map-modal" aria-labelledby="country-map-title">
-      <header class="country-header">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/>
-          <path d="M3 9h18M3 15h18"/>
-        </svg>
-        <h2 id="country-map-title"></h2>
-        <span class="country-count"></span>
-        <button class="country-close" type="button" aria-label="Close country map" autofocus>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
-        </button>
-      </header>
-
-      <div class="country-map-frame" role="group" aria-labelledby="country-map-title">
-        <div class="country-geography" aria-hidden="true">
-          <img class="country-map-img" alt="" />
-        </div>
-        <div class="country-markers"></div>
-        <span class="country-label" aria-hidden="true"></span>
-      </div>
-      <div class="globe-legend" aria-label="Marker colors">
-        <span><i class="legend-dot legend-dot-blue"></i>One visit</span>
-        <span><i class="legend-dot legend-dot-orange"></i>2+ visits</span>
-        <span><i class="legend-dot legend-dot-red"></i>Lived here</span>
-      </div>
-
-      <div class="country-note" role="status" aria-atomic="true">
-        <div class="globe-photo"><img alt="" /></div>
-        <div class="globe-caption">
-          <strong></strong>
-          <span class="globe-landmark"></span>
-          <span class="globe-frequency"></span>
-          <span class="globe-date"></span>
-        </div>
-      </div>
-      <div class="country-nav">
-        <button type="button" data-step="-1" aria-label="Previous place">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
-        </button>
-        <label class="globe-find">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 5 5"/></svg>
-          <select aria-label="Find a place in this country"></select>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </label>
-        <button type="button" data-step="1" aria-label="Next place">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
-        </button>
-      </div>
-    </dialog>
-
     <script src="script.js?v=31"></script>
-    <script src="landmarks.js?v=3"></script>
-    <script src="country-map.js?v=3"></script>
+    <script src="globe-view.js?v=1"></script>
+    <script src="landmarks.js?v=4"></script>
+    <script src="country-map.js?v=4"></script>
     <script src="globe-detail.js?v=3"></script>
-    <script src="globe.js?v=9"></script>
+    <script src="globe.js?v=10"></script>
   </body>
 </html>

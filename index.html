@@ -74,7 +74,10 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4" />
     <meta name="theme-color" content="#040d1d" />
-    <link rel="stylesheet" href="styles.css?v=45" />
+    <script src="daylight.js?v=1"></script>
+    <link rel="stylesheet" href="styles.css?v=46" />
+    <link rel="stylesheet" href="globe.css?v=8" />
+    <link rel="stylesheet" href="country-map.css?v=3" />
   </head>
   <body id="top">
     <header class="site-header">
@@ -97,13 +100,22 @@
         <a href="cv.html" class="nav-cv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg>CV</a>
         <a href="more-about-me.html" class="nav-cta">More About Me <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </nav>
+      <div class="sky-switch" role="group" aria-label="Page appearance">
+        <button type="button" data-sky-mode="auto" title="Auto · Follow daylight in Evanston, IL" aria-label="Auto, follow daylight in Evanston">Auto</button>
+        <button type="button" data-sky-mode="day" title="Day" aria-label="Day">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button type="button" data-sky-mode="night" title="Night" aria-label="Night">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        </button>
+      </div>
     </header>
 
     <main class="page-shell">
       <section class="intro-section" id="intro">
         <div class="hero">
           <div class="sky-view">
-            <img class="horizon" src="assets/horizon.webp" alt="" width="2280" height="1310" fetchpriority="high" />
+            <div class="horizon" aria-hidden="true"></div>
             <svg class="orbits" viewBox="0 0 1140 655" aria-hidden="true">
               <defs>
                 <linearGradient id="trail">
@@ -123,7 +135,7 @@
           </div>
           <div class="hero-inner">
             <div class="profile-copy">
-              <span class="portrait">
+              <span class="profile-portrait">
                 <img class="profile-photo" src="assets/quan-yuan-photo-kyoto.jpg" alt="Quan (Ethan) Yuan portrait" />
               </span>
               <h1>Quan <span>(Ethan)</span> Yuan</h1>
@@ -136,7 +148,11 @@
                 <li><a href="https://www.instagram.com/ethan_yuan05/" aria-label="Instagram" title="Instagram"><span class="contact-icon instagram-icon" aria-hidden="true"></span></a></li>
               </ul>
             </div>
-            <a class="globe-link" href="more-about-me.html#travel-globe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg> Travel Globe <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a class="globe-link" href="more-about-me.html#travel-globe" aria-haspopup="dialog" aria-controls="globe-dialog">
+              <img src="assets/globe-preview.webp" alt="" width="68" height="68" />
+              <span><strong>Explore Travel Globe</strong><small class="travel-count">Each dot has a story…</small></span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
           </div>
         </div>
 
@@ -448,6 +464,15 @@
       </div>
     </div>
 
+    <dialog class="globe-dialog" id="globe-dialog" aria-labelledby="globe-title">
+      <section class="travel-globe" id="travel-globe" aria-labelledby="globe-title"></section>
+    </dialog>
+
     <script src="script.js?v=31"></script>
+    <script src="globe-view.js?v=1"></script>
+    <script src="landmarks.js?v=4"></script>
+    <script src="country-map.js?v=4"></script>
+    <script src="globe-detail.js?v=3"></script>
+    <script src="globe.js?v=10"></script>
   </body>
 </html>

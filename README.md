@@ -10,7 +10,7 @@ https://quany05.github.io/
 
 ## Pages
 
-- `index.html` - homepage with the Evanston night view, intro, research, experience, projects, news, and contact links.
+- `index.html` - homepage with the Evanston horizon, Travel Globe viewer, intro, research, experience, projects, news, and contact links.
 - `cv.html` - web version of the CV, with education, experience, projects, skills, and honors.
 - `more-about-me.html` - personal interests, sports, travel photos, and the interactive Travel Globe.
 
@@ -81,14 +81,16 @@ The site will be available at `https://quany05.github.io/` after GitHub Pages fi
 - Edit `cv.html` for the web CV.
 - Edit `more-about-me.html` for sports, travel photos, and the Travel Globe section. The optional flat world map is stored in `#world-map-template`.
 - Edit `styles.css` for layout and visual design.
-- Edit `script.js` for navigation, project dialogs and the visited cities. The globe and country views use `globe.js`, `globe-detail.js`, `country-map.js`, and `landmarks.js`.
+- Edit `script.js` for navigation, project dialogs and the visited cities. The homepage and More About Me share the markup in `globe-view.js`. The globe and country views use `globe.js`, `globe-detail.js`, `country-map.js`, and `landmarks.js`.
 - Replace files in `assets/` when updating photos, project images, maps, or the PDF CV.
 
-## Night sky artwork
+## Daylight and the Travel Globe
 
-The homepage uses a fixed view of North America. Its Evanston marker links to Google Maps. The Travel Globe button opens the interactive globe with live sunlight.
+Each visit starts in Auto mode. The site follows daylight in Evanston, Illinois. Choosing Day or Night overrides the site appearance during internal navigation in the same tab. Reloading the page or entering the site again resets the choice to Auto.
 
-The checked-in `assets/horizon.webp` and `assets/stars.webp` work directly on GitHub Pages. To regenerate the artwork from the globe's local NASA textures, run `node scripts/render-horizon.js` with the optional Node package `sharp` available. The pin in `styles.css` uses the artwork coordinates documented in the script.
+The globe, photo previews and country maps always use live sunlight. `daylight.js` calculates the Sun's position from UTC. Each city preview and country dialog uses the coordinates of the place on display. The view updates on a city change, every minute while visible and when the visitor returns to the tab.
+
+The homepage shows a fixed view of North America. Its Evanston marker links to Google Maps. Explore Travel Globe opens the interactive viewer on demand. The checked-in files `assets/horizon.webp`, `assets/horizon-day.webp`, `assets/stars.webp` and `assets/globe-preview.webp` work directly on GitHub Pages. To regenerate the artwork from the globe's local NASA textures, run `node scripts/render-horizon.js` with the optional Node package `sharp` available. The pin in `styles.css` uses the artwork coordinates documented in the script.
 
 ## Notes
 
