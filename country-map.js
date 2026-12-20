@@ -225,7 +225,7 @@ const openCountryMap = (() => {
     trigger = source;
     const country = city.country;
     const file = country === "united-states" ? "usa" : country;
-    geography.querySelector("img").src = `assets/${file}-location-map.svg?v=8`;
+    geography.querySelector("img").src = `assets/${file}-location-map.svg?v=9`;
     const [west, south, east, north] = countryBounds[country];
     const dx = (east - west) * 2;
     const dy = (north - south) * 2;

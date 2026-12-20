@@ -659,11 +659,27 @@ body:has(.globe-dialog[open]) { overflow: hidden; }
   box-shadow: inset 4px -2px #bfdfff;
   transform: rotate(-22deg);
 }
-[data-sun="day"] .place-sun { color: #162f4b; background: #fffffff0; border-color: #ffffffc4; }
-[data-sun="day"] .place-sun::before { background: #ffb31d; box-shadow: 0 0 7px #ffb327a6; }
-.globe-note[data-sun="day"] { background: #f6fbfffa; border-color: #e6f6ff; }
-[data-sun="day"] .globe-caption { color: #395775; }
-[data-sun="day"] .globe-caption :is(strong, .globe-frequency) { color: #0e2b4c; }
+[data-sun="day"] .place-sun {
+  color: #623400;
+  background: linear-gradient(125deg, #fffdf4f2, #ffedb9f5);
+  border-color: #fffce7;
+  box-shadow: 0 2px 8px #1c3d5c36;
+}
+[data-sun="day"] .place-sun::before {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #f4980a 39%, #fff8df 43% 54%, transparent 58%),
+    repeating-conic-gradient(#d67a00 0deg 12deg, transparent 12deg 45deg);
+  box-shadow: none;
+  transform: rotate(-6deg);
+}
+.globe-note[data-sun="day"], [data-sun="day"] .country-note {
+  background: radial-gradient(ellipse at 108% 110%, #9edbff, transparent 55%),
+    linear-gradient(125deg, #f9fdff, #dcefff);
+  border-color: #e6f6ff;
+}
+[data-sun="day"] .globe-caption { color: #235178; }
+[data-sun="day"] .globe-caption :is(strong, .globe-frequency) { color: #0a3057; }
 @media (max-width: 480px) {
   .place-sun { top: 6px; left: 6px; padding: 4px 7px; font-size: .67rem; }
 }

@@ -410,45 +410,70 @@
 }
 .country-map-dialog[data-sun="day"] {
   color-scheme: light;
-  --ink: #0c2b4c;
+  --ink: #092d51;
   --navy: #f5faff;
-  --edge: 1px solid #719bbe57;
-  --glass: #ffffffbd;
+  --edge: 1px solid #247abd54;
+  --glass: linear-gradient(160deg, #ffffffdc, #cceaffb3);
   color: var(--ink);
-  background: radial-gradient(ellipse at 30% 0, #d9efff, transparent 70%),
-    linear-gradient(130deg, #edf8ff, #f9fcff);
+  border-color: #e6f8ffd1;
+  /* The cloud texture is shared with the 3D globe. */
+  background:
+    url("assets/sky-orbits.svg") right top / min(67%, 705px) auto no-repeat,
+    radial-gradient(ellipse 58% 51% at 8% 0%, #fff7d8bd, transparent),
+    linear-gradient(164deg, #bce6ff63, #65b2f18a 29%, #c3eaff98 60%, #dcf4ffbf),
+    url("assets/globe-clouds.webp") 52% 65% / cover no-repeat,
+    linear-gradient(165deg, #bce6ff, #60aff3 26%, #b6e5ff 66%, #e8f7ff);
+  background-blend-mode: normal, normal, normal, screen, normal;
+  box-shadow: 0 28px 95px #021732ab, inset 0 1px 0 #ffffffd6;
 }
-.country-map-dialog[data-sun="day"]::backdrop { background: #0d263e88; }
+.country-map-dialog[data-sun="day"]::backdrop { background: #08244491; }
 [data-sun="day"] .country-header > svg { color: #0866ab; }
-[data-sun="day"] .country-count { color: #365e7c; }
+[data-sun="day"] .country-count { color: #19476d; }
+[data-sun="day"] :is(.country-map-frame, .country-note) {
+  border-color: #ffffffc2;
+  box-shadow: 0 8px 24px #0c4c8b29, 0 2px 4px #10538018;
+}
 [data-sun="day"] .country-map-frame {
-  background: radial-gradient(ellipse, #a1d4ef, #c3e6fb);
-  border-color: #2c709c40;
+  background: radial-gradient(ellipse at 50% 35%, #77e4f0, #279cda 62%, #176bb8);
 }
 [data-sun="day"] .country-map-frame::before {
-  box-shadow: inset 0 0 44px #12548321;
-  background-image: linear-gradient(90deg, #1d57910a 1px, transparent 1px),
-    linear-gradient(#1d57910a 1px, transparent 1px);
+  box-shadow: inset 0 0 48px #013f763b;
+  background-image: linear-gradient(90deg, #f4ffff18 1px, transparent 1px),
+    linear-gradient(#f4ffff18 1px, transparent 1px);
 }
 [data-sun="day"] .country-geography::after {
   background-image: url("assets/globe-day.webp");
-  mix-blend-mode: multiply;
-  opacity: calc(var(--texture-opacity) * .68);
+  filter: brightness(1.44) saturate(1.2);
+  mix-blend-mode: normal;
+  opacity: calc(var(--texture-opacity) * 1.12);
 }
 [data-sun="day"] .country-connector,
-[data-sun="day"] .country-leader { background: #134e78b0; box-shadow: none; }
+[data-sun="day"] .country-leader { background: #033d6e; box-shadow: 0 0 2px #ffffffa6; }
 [data-sun="day"] .country-label {
-  color: #102f52;
-  background: #fffffff5;
-  box-shadow: 0 3px 12px #092e5845;
+  color: white;
+  background: #073662f5;
+  border-color: #daefffba;
+  box-shadow: 0 3px 12px #062e5870;
 }
-[data-sun="day"] .country-city::before { box-shadow: 0 1px 5px #062e576b; }
-[data-sun="day"] .country-city.highlighted::before { outline-color: #124e82; }
-[data-sun="day"] .globe-legend { color: #284b6b; text-shadow: none; }
-[data-sun="day"] .country-note { background: #ffffffeb; }
+[data-sun="day"] .country-city::before { box-shadow: 0 1px 5px #062e5799; }
+[data-sun="day"] .country-city.highlighted::before {
+  outline-color: #073662;
+  box-shadow: 0 0 0 4px #ffffffae, 0 0 14px var(--pin-color);
+}
+[data-sun="day"] .globe-legend { color: #143e67; text-shadow: none; }
 [data-sun="day"] .globe-frequency { border-color: #235b8c38; }
-[data-sun="day"] :is(.country-header button, .country-nav button, .globe-find):hover {
-  background: #d8eeff;
+[data-sun="day"] :is(.country-header button, .country-nav button, .globe-find) {
+  color: #084778;
+  box-shadow: 0 2px 6px #0859921a, inset 0 1px 0 #ffffff8a;
+}
+[data-sun="day"] .country-nav .globe-find {
+  color: white;
+  border-color: #0560aa;
+  background: linear-gradient(135deg, #0c78c2, #07529d);
+}
+[data-sun="day"] .country-nav .globe-find:hover { background: #064e91; }
+[data-sun="day"] :is(.country-header button, .country-nav button):hover:enabled {
+  background: #f1faff;
   border-color: #468ec4;
 }
 [data-sun="day"] :is(.country-header button, .country-nav button, .country-city):focus-visible,

@@ -1253,7 +1253,7 @@ body.modal-open {
 @media screen {
   :root[data-sky="day"] {
     color-scheme: light;
-    --paper: #f4faff;
+    --paper: #e6f4ff;
     --ink: #0c2644;
     --navy-soft: #133f68;
     --copy: #334e6b;
@@ -1264,10 +1264,14 @@ body.modal-open {
     --glass: #ffffffa6;
   }
 
-  [data-sky="day"] body { background: linear-gradient(135deg, #f8fcff, var(--paper) 50%, #edf6ff); }
-  [data-sky="day"] body::before, [data-sky="day"] .hero::before { background: none; }
+  [data-sky="day"] body { background: var(--paper); }
+  [data-sky="day"] body::before {
+    opacity: 1;
+    background: radial-gradient(ellipse at 95% 12%, #b3dfff94, transparent 58%),
+      radial-gradient(ellipse at 8% 70%, #f9fdffba, transparent 60%);
+  }
   [data-sky="day"] a:hover { color: #003e77; }
-  [data-sky="day"] .site-header { background: #f5faffed; border-color: var(--line); }
+  [data-sky="day"] .site-header { background: #ebf7ffe0; border-color: var(--line); }
   [data-sky="day"] .site-nav .nav-cta { border-color: #4189bc80; color: var(--cyan); }
   [data-sky="day"] :is(.site-nav .nav-cta, .button.ghost, .contact-list a:not(.email-link)):hover {
     color: #003860;
@@ -1275,17 +1279,29 @@ body.modal-open {
     border-color: #398dc8;
   }
   [data-sky="day"] :is(.sky-switch button[aria-pressed=true], .button.primary, .contact-list .email-link) {
-    background: #095da7;
+    background: linear-gradient(130deg, #0a74c0, #074e99);
     color: white;
   }
   [data-sky="day"] :is(.button.primary, .contact-list .email-link):hover { background: #08467b; }
   [data-sky="day"] .hero {
-    background: radial-gradient(ellipse at 86% 0, #6bb5f6, transparent 62%),
-      linear-gradient(135deg, #ecf8ff, #bedfff);
+    background: radial-gradient(ellipse at 95% 0, #298be4, transparent 62%),
+      linear-gradient(145deg, #d4efff 14%, #95cfff 70%);
+  }
+  [data-sky="day"] .hero::before {
+    background: radial-gradient(ellipse 52% 87% at 4% 25%, #fff9e8c4, transparent);
+  }
+  /* Anchor the sunlight to the horizon artwork, including on narrow screens. */
+  [data-sky="day"] .sky-view::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 55% 27%, #fffef4 1.7%, #fff4c9d9 2.5%,
+      #ffdfa078 5%, #fffadc4f 9%, transparent 19%);
+    pointer-events: none;
   }
   [data-sky="day"] .hero::after {
     background: linear-gradient(transparent 78%, var(--paper)),
-      linear-gradient(90deg, #eaf6ff73, transparent 58%);
+      linear-gradient(90deg, #eaf6ff73, transparent 56%);
   }
   [data-sky="day"] .hero .profile-role { color: #18395c; }
   [data-sky="day"] .hero h1 span { color: #1163aa; }
@@ -1295,7 +1311,7 @@ body.modal-open {
   [data-sky="day"] .orbits path { stroke: #f3fcff; stroke-width: 1.2; opacity: .67; }
   [data-sky="day"] .orbits circle { fill: white; }
   [data-sky="day"] .pin-label {
-    background: #fffffff0;
+    background: linear-gradient(135deg, #ffffffed, #cfebffed);
     color: var(--ink);
     box-shadow: 0 4px 18px #04346138;
   }
@@ -1306,7 +1322,7 @@ body.modal-open {
   [data-sky="day"] .hero-inner .globe-link {
     color: #102c51;
     border-color: white;
-    background: linear-gradient(105deg, #f8fcffeb, #e0f1fff0);
+    background: linear-gradient(105deg, #f8fcffeb, #bce2ffeb);
     box-shadow: 0 9px 36px #083a783b, inset 0 1px white;
   }
   [data-sky="day"] .globe-link .icon { color: white; background: #085ea8; }
@@ -1319,25 +1335,34 @@ body.modal-open {
   [data-sky="day"] .timeline-item:first-child::after { background: var(--cyan); }
   [data-sky="day"] .timeline-item::before { background: #4589c559; }
   [data-sky="day"] :is(.interest-list li, .skill-cloud span) {
-    background: #e4f2ff;
+    background: #d1ebff;
     border-color: #467fb536;
     color: #1c5285;
   }
   [data-sky="day"] .cv-entry + .cv-entry { border-color: var(--line); }
   [data-sky="day"] :is(.project-card, .modal-dialog) {
-    background: white;
+    background: linear-gradient(135deg, #ffffffed 24%, #d5edff);
+    border-color: #ffffffc9;
     color: var(--ink);
-    box-shadow: 0 12px 36px #0e427114;
+    box-shadow: 0 12px 36px #0e42711c, 0 1px 3px #0c568617;
   }
+  [data-sky="day"] .project-card:hover { border-color: #4196d0; }
+  [data-sky="day"] .project-copy h3 .project-title-link:hover { color: var(--cyan); }
   [data-sky="day"] :is(.project-copy h3, .modal-copy h2) { color: var(--ink); }
   [data-sky="day"] :is(.project-copy p, .detail-list, .detail-meta) { color: var(--copy); }
-  [data-sky="day"] .project-card .tag { color: var(--cyan); }
+  [data-sky="day"] .accent-cyan .tag { color: var(--cyan); }
+  [data-sky="day"] .accent-orange .tag { color: #a53e12; }
+  [data-sky="day"] .accent-green .tag { color: #126341; }
+  [data-sky="day"] .accent-gold .tag { color: #865106; }
   [data-sky="day"] .modal-image { background: #e3effb; }
   [data-sky="day"] .modal-backdrop { background: #1536527a; }
   @media (max-width: 1000px) {
     [data-sky="day"] .site-nav { background: #f5faff; box-shadow: 0 18px 44px #25527c3d; }
   }
   @media (max-width: 760px) {
+    [data-sky="day"] .hero::before {
+      background: radial-gradient(ellipse 90% 67% at 12% 30%, #fff8e7ce, #def4ff7d 62%, transparent);
+    }
     [data-sky="day"] .hero::after { background: linear-gradient(transparent 77%, var(--paper)); }
   }
 }
