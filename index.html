@@ -72,14 +72,15 @@
         ]
       }
     </script>
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4" />
+    <meta name="theme-color" content="#040d1d" />
+    <link rel="stylesheet" href="styles.css?v=45" />
   </head>
-  <body>
+  <body id="top">
     <header class="site-header">
       <a class="brand" href="#intro" aria-label="Go to intro">
-        <span class="brand-mark">QY</span>
-        <span>Quan (Ethan) Yuan's Homepage</span>
+        <img src="assets/favicon.svg" class="brand-mark" width="54" height="46" alt="" />
+        <span>Quan Yuan</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
@@ -93,70 +94,75 @@
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#news">News</a>
-        <a href="cv.html" class="nav-cta">CV</a>
-        <a href="more-about-me.html" class="nav-cta">More About Me</a>
+        <a href="cv.html" class="nav-cv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg>CV</a>
+        <a href="more-about-me.html" class="nav-cta">More About Me <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </nav>
     </header>
 
     <main class="page-shell">
-      <aside class="profile-panel" aria-label="Profile">
-        <img class="profile-photo" src="assets/quan-yuan-photo-kyoto.jpg" alt="Quan (Ethan) Yuan portrait" />
-
-        <div class="profile-copy">
-          <h1>Quan (Ethan) Yuan</h1>
-          <p class="profile-role">Computer Engineering Student @ Northwestern University</p>
+      <section class="intro-section" id="intro">
+        <div class="hero">
+          <div class="sky-view">
+            <img class="horizon" src="assets/horizon.webp" alt="" width="2280" height="1310" fetchpriority="high" />
+            <svg class="orbits" viewBox="0 0 1140 655" aria-hidden="true">
+              <defs>
+                <linearGradient id="trail">
+                  <stop stop-color="#4086da" stop-opacity="0"/>
+                  <stop offset=".52" stop-color="#88ccff"/>
+                  <stop offset="1" stop-color="#77bfff" stop-opacity=".12"/>
+                </linearGradient>
+              </defs>
+              <path d="M5 485Q390 15 1150 23M205 560Q456 16 1170 63"/>
+              <circle cx="483.75" cy="134.5" r="3"/>
+              <circle cx="783.27" cy="87.99" r="2.3"/>
+            </svg>
+            <a class="home-pin" href="https://www.google.com/maps/place/Evanston,+IL" aria-label="Evanston, Illinois on Google Maps">
+              <span class="beacon"></span>
+              <span class="pin-label">Evanston, IL<small>42.05° N &nbsp;87.69° W</small></span>
+            </a>
+          </div>
+          <div class="hero-inner">
+            <div class="profile-copy">
+              <span class="portrait">
+                <img class="profile-photo" src="assets/quan-yuan-photo-kyoto.jpg" alt="Quan (Ethan) Yuan portrait" />
+              </span>
+              <h1>Quan <span>(Ethan)</span> Yuan</h1>
+              <p class="profile-role">Computer Engineering Student</p>
+              <a class="school" href="https://www.mccormick.northwestern.edu/electrical-computer/">Northwestern University</a>
+              <ul class="contact-list" aria-label="Contact and profile links">
+                <li><a href="mailto:quanyuan2028@u.northwestern.edu" class="email-link"><span class="contact-icon email-icon" aria-hidden="true"></span>Email me</a></li>
+                <li><a href="https://github.com/quany05" aria-label="GitHub" title="GitHub"><span class="contact-icon github-icon" aria-hidden="true"></span></a></li>
+                <li><a href="https://www.linkedin.com/in/quan-yuan-526099337/" aria-label="LinkedIn" title="LinkedIn"><span class="contact-icon linkedin-icon" aria-hidden="true"></span></a></li>
+                <li><a href="https://www.instagram.com/ethan_yuan05/" aria-label="Instagram" title="Instagram"><span class="contact-icon instagram-icon" aria-hidden="true"></span></a></li>
+              </ul>
+            </div>
+            <a class="globe-link" href="more-about-me.html#travel-globe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg> Travel Globe <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
         </div>
 
-        <ul class="contact-list" aria-label="Contact and profile links">
-          <li>
-            <span class="contact-icon location-icon" aria-hidden="true"></span>
-            <span>
-              <a href="https://www.google.com/maps/place/Evanston,+IL">Evanston, IL</a>
-            </span>
-          </li>
-          <li>
-            <span class="contact-icon email-icon" aria-hidden="true"></span>
-            <a href="mailto:quanyuan2028@u.northwestern.edu">Email</a>
-          </li>
-          <li>
-            <span class="contact-icon instagram-icon" aria-hidden="true"></span>
-            <a href="https://www.instagram.com/ethan_yuan05/">Instagram</a>
-          </li>
-          <li>
-            <span class="contact-icon linkedin-icon" aria-hidden="true"></span>
-            <a href="https://www.linkedin.com/in/quan-yuan-526099337/">LinkedIn</a>
-          </li>
-          <li>
-            <span class="contact-icon github-icon" aria-hidden="true"></span>
-            <a href="https://github.com/quany05">Github</a>
-          </li>
-        </ul>
-      </aside>
+        <div class="intro-copy">
+          <h2>Welcome</h2>
+          <div class="intro-text">
+            <p>
+              I am Quan (Ethan) Yuan, a Computer Engineering student at
+              <a href="https://www.mccormick.northwestern.edu/electrical-computer/">Northwestern University</a> with
+              experience developing AI workflow systems, optimizing GPU pipelines for computer vision and graphics,
+              building real-time FPGA systems, and designing embedded controls and custom PCBs. I studied at the
+              <a href="https://ece.illinois.edu/">University of Illinois Urbana-Champaign</a> from 2024 to 2026 and
+              transferred to Northwestern in September 2026 to continue my B.S. in Computer Engineering.
+            </p>
+            <p>
+              My work tends to sit close to the metal. I used CUDA and PyTorch to optimize 3D Gaussian Splatting
+              rendering, built a real-time SystemVerilog renderer for an FPGA game, developed embedded C++ controls
+              and custom PCBs for Illini Solar Car, and integrated sensors and actuators in STM32 projects. I also
+              developed backend features and a live progress interface for MetaAgent, a platform that turns
+              natural-language requests into reusable AI workflows.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <div class="content-flow">
-        <section class="intro-section" id="intro">
-          <div class="intro-copy">
-            <p class="section-kicker">Welcome</p>
-            <div class="intro-text">
-              <p>
-                I am Quan (Ethan) Yuan, a Computer Engineering student at
-                <a href="https://www.mccormick.northwestern.edu/electrical-computer/">Northwestern University</a> with
-                experience developing AI workflow systems, optimizing GPU pipelines for computer vision and graphics,
-                building real-time FPGA systems, and designing embedded controls and custom PCBs. I studied at the
-                <a href="https://ece.illinois.edu/">University of Illinois Urbana-Champaign</a> from 2024 to 2026 and
-                transferred to Northwestern in September 2026 to continue my B.S. in Computer Engineering.
-              </p>
-              <p>
-                My work tends to sit close to the metal. I used CUDA and PyTorch to optimize 3D Gaussian Splatting
-                rendering, built a real-time SystemVerilog renderer for an FPGA game, developed embedded C++ controls
-                and custom PCBs for Illini Solar Car, and integrated sensors and actuators in STM32 projects. I also
-                developed backend features and a live progress interface for MetaAgent, a platform that turns
-                natural-language requests into reusable AI workflows.
-              </p>
-            </div>
-          </div>
-        </section>
-
         <section class="section-block" id="research">
           <div class="section-heading">
             <p class="section-kicker">Research</p>
@@ -189,7 +195,7 @@
               aria-label="Show details for 3D Gaussian Splatting Renderer Optimization"
               data-modal-target="research-modal"
             >
-              <img src="assets/3dgs-evaluation.jpg" alt="3D Gaussian Splatting evaluation screenshot" />
+              <img loading="lazy" src="assets/3dgs-evaluation.jpg" alt="3D Gaussian Splatting evaluation screenshot" />
               <div class="project-copy">
                 <span class="tag">Computer Vision Research</span>
                 <h3>3D Gaussian Splatting Renderer Optimization</h3>
@@ -273,7 +279,7 @@
               aria-label="Show details for Terraria-Inspired FPGA Game"
               data-modal-target="fpga-modal"
             >
-              <img class="fpga-card-image" src="assets/fpga-card-crop.png" alt="Terraria-inspired FPGA game screenshot" />
+              <img loading="lazy" class="fpga-card-image" src="assets/fpga-card-crop.png" alt="Terraria-inspired FPGA game screenshot" />
               <div class="project-copy">
                 <span class="tag">FPGA</span>
                 <h3><a class="project-title-link" href="https://github.com/quany05/Terraria_Inspired_Game">Terraria-Inspired FPGA Game</a></h3>
@@ -290,7 +296,7 @@
               aria-label="Show details for Illini Solar Car Control Subsystems"
               data-modal-target="solar-modal"
             >
-              <img src="assets/solar-card.png" alt="Illini Solar Car on track" />
+              <img loading="lazy" src="assets/solar-card.png" alt="Illini Solar Car on track" />
               <div class="project-copy">
                 <span class="tag">Solar Vehicle</span>
                 <h3>Illini Solar Car Control Subsystems</h3>
@@ -307,7 +313,7 @@
               aria-label="Show details for Radar Sensing System"
               data-modal-target="radar-modal"
             >
-              <img src="assets/IMG_4055.HEIC.png" alt="Radar sensing system hardware project" />
+              <img loading="lazy" src="assets/IMG_4055.HEIC.png" alt="Radar sensing system hardware project" />
               <div class="project-copy">
                 <span class="tag">Hardware</span>
                 <h3>Radar Sensing System</h3>
@@ -324,7 +330,7 @@
               aria-label="Show details for STM32 Project"
               data-modal-target="stm32-modal"
             >
-              <img class="stm32-card-image" src="assets/stm32-card-crop.png?v=3" alt="STM32 Mecanum-wheel car project" />
+              <img loading="lazy" class="stm32-card-image" src="assets/stm32-card-crop.png?v=3" alt="STM32 Mecanum-wheel car project" />
               <div class="project-copy">
                 <span class="tag">Embedded Systems</span>
                 <h3>STM32 Project</h3>
@@ -359,12 +365,13 @@
 
     <footer class="site-footer">
       <p>© <span id="year"></span> Quan (Ethan) Yuan. Built for GitHub Pages.</p>
+      <a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
     </footer>
 
     <div class="modal-backdrop" id="research-modal" aria-hidden="true">
       <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="research-modal-title">
         <button class="modal-close" type="button" aria-label="Close research details">&times;</button>
-        <img class="modal-image" src="assets/3dgs-evaluation.jpg" alt="Expanded 3D Gaussian Splatting evaluation screenshot" />
+        <img loading="lazy" class="modal-image" src="assets/3dgs-evaluation.jpg" width="1400" height="910" alt="Expanded 3D Gaussian Splatting evaluation screenshot" />
         <div class="modal-copy">
           <h2 id="research-modal-title">Computer Vision & Graphics Research</h2>
           <p class="detail-meta">Undergraduate Research Assistant | May 2025 - Aug 2025 | Advisor: <a href="https://sadve.cs.illinois.edu/">Prof. Sarita Adve</a></p>
@@ -380,7 +387,7 @@
     <div class="modal-backdrop" id="fpga-modal" aria-hidden="true">
       <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="fpga-modal-title">
         <button class="modal-close" type="button" aria-label="Close FPGA project details">&times;</button>
-        <img class="modal-image" src="assets/fpga-modal.png" alt="Expanded Terraria-inspired FPGA game screenshot" />
+        <img loading="lazy" class="modal-image" src="assets/fpga-modal.png" width="1600" height="1200" alt="Expanded Terraria-inspired FPGA game screenshot" />
         <div class="modal-copy">
           <h2 id="fpga-modal-title"><a href="https://github.com/quany05/Terraria_Inspired_Game">Terraria-Inspired FPGA Game</a></h2>
           <p class="detail-meta">FPGA | Feb 2026 - May 2026 | ECE 385 Final Project Showcase</p>
@@ -396,7 +403,7 @@
     <div class="modal-backdrop" id="solar-modal" aria-hidden="true">
       <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="solar-modal-title">
         <button class="modal-close" type="button" aria-label="Close solar car project details">&times;</button>
-        <img class="modal-image" src="assets/solar-modal.png" alt="Illini Solar Car team celebrating at the finish" />
+        <img loading="lazy" class="modal-image" src="assets/solar-modal.png" width="1838" height="976" alt="Illini Solar Car team celebrating at the finish" />
         <div class="modal-copy">
           <h2 id="solar-modal-title">Illini Solar Car Control Subsystems</h2>
           <p class="detail-meta">Electrical Team Member | Sept 2024 - Aug 2025 | Formula Sun Grand Prix 2025 SOV Class Winner</p>
@@ -412,7 +419,7 @@
     <div class="modal-backdrop" id="stm32-modal" aria-hidden="true">
       <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="stm32-modal-title">
         <button class="modal-close" type="button" aria-label="Close STM32 project details">&times;</button>
-        <img class="modal-image" src="assets/stm32-modal.png" alt="Expanded STM32 embedded systems project photo" />
+        <img loading="lazy" class="modal-image" src="assets/stm32-modal.png" width="1600" height="1200" alt="Expanded STM32 embedded systems project photo" />
         <div class="modal-copy">
           <h2 id="stm32-modal-title">STM32 Project</h2>
           <p class="detail-meta">Embedded Systems | Sept 2023 - Aug 2024</p>
@@ -428,7 +435,7 @@
     <div class="modal-backdrop" id="radar-modal" aria-hidden="true">
       <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="radar-modal-title">
         <button class="modal-close" type="button" aria-label="Close radar sensing system details">&times;</button>
-        <img class="modal-image" src="assets/IMG_4055.HEIC.png" alt="Expanded radar sensing system hardware project photo" />
+        <img loading="lazy" class="modal-image" src="assets/IMG_4055.HEIC.png" width="1800" height="1350" alt="Expanded radar sensing system hardware project photo" />
         <div class="modal-copy">
           <h2 id="radar-modal-title">Radar Sensing System</h2>
           <p class="detail-meta">Hardware Project | Sept 2024 - May 2025</p>
@@ -441,6 +448,6 @@
       </div>
     </div>
 
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=31"></script>
   </body>
 </html>

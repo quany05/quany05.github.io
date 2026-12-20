@@ -10,9 +10,9 @@ https://quany05.github.io/
 
 ## Pages
 
-- `index.html` - main homepage with intro, research, experience, projects, news, and contact links.
+- `index.html` - homepage with the Evanston night view, intro, research, experience, projects, news, and contact links.
 - `cv.html` - web version of the CV, with education, experience, projects, skills, and honors.
-- `more-about-me.html` - personal interests, sports, travelling photos, and the interactive map.
+- `more-about-me.html` - personal interests, sports, travel photos, and the interactive Travel Globe.
 
 ## Project Structure
 
@@ -79,10 +79,16 @@ The site will be available at `https://quany05.github.io/` after GitHub Pages fi
 
 - Edit `index.html` for homepage content, project cards, and news.
 - Edit `cv.html` for the web CV.
-- Edit `more-about-me.html` for sports, travelling, and map entries.
+- Edit `more-about-me.html` for sports, travel photos, and the Travel Globe section. The optional flat world map is stored in `#world-map-template`.
 - Edit `styles.css` for layout and visual design.
-- Edit `script.js` for modal behavior and interactive map logic.
+- Edit `script.js` for navigation, project dialogs and the visited cities. The globe and country views use `globe.js`, `globe-detail.js`, `country-map.js`, and `landmarks.js`.
 - Replace files in `assets/` when updating photos, project images, maps, or the PDF CV.
+
+## Night sky artwork
+
+The homepage uses a fixed view of North America. Its Evanston marker links to Google Maps. The Travel Globe button opens the interactive globe with live sunlight.
+
+The checked-in `assets/horizon.webp` and `assets/stars.webp` work directly on GitHub Pages. To regenerate the artwork from the globe's local NASA textures, run `node scripts/render-horizon.js` with the optional Node package `sharp` available. The pin in `styles.css` uses the artwork coordinates documented in the script.
 
 ## Notes
 

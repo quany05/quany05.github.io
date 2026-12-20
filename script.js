@@ -11,17 +11,22 @@ if (year) {
 }
 
 if (navToggle && siteNav) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = siteNav.classList.toggle("open");
+  const setNavigation = (isOpen) => {
+    siteNav.classList.toggle("open", isOpen);
     navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
+  };
 
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      siteNav.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
+  navToggle.addEventListener("click", () => setNavigation(!siteNav.classList.contains("open")));
+  document.addEventListener("click", (event) => {
+    if (!siteNav.classList.contains("open") || navToggle.contains(event.target)) return;
+    if (!siteNav.contains(event.target) || event.target.closest("a")) setNavigation(false);
   });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !siteNav.classList.contains("open")) return;
+    setNavigation(false);
+    navToggle.focus();
+  });
+  window.matchMedia("(max-width: 1000px)").addEventListener("change", () => setNavigation(false));
 }
 
 const observer = new IntersectionObserver(
@@ -126,12 +131,14 @@ const visitedCities = [
 ];
 
 const modals = [...document.querySelectorAll(".modal-backdrop")];
+const backgroundContent = document.querySelectorAll("body > header, body > main, body > footer");
 let activeModalTrigger = null;
 
 const openModal = (modal, trigger) => {
   if (!modal) return;
 
   activeModalTrigger = trigger;
+  backgroundContent.forEach((element) => { element.inert = true; });
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
@@ -144,6 +151,7 @@ const closeModal = (modal) => {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
+  backgroundContent.forEach((element) => { element.inert = false; });
   activeModalTrigger?.focus();
 };
 

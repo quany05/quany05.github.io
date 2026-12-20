@@ -20,14 +20,15 @@
     <meta property="og:url" content="https://quany05.github.io/cv.html" />
     <meta property="og:image" content="https://quany05.github.io/assets/quan-yuan-photo-kyoto.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="stylesheet" href="styles.css?v=19" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4" />
+    <meta name="theme-color" content="#040d1d" />
+    <link rel="stylesheet" href="styles.css?v=45" />
   </head>
-  <body>
+  <body id="top">
     <header class="site-header">
       <a class="brand" href="index.html#intro" aria-label="Go to homepage">
-        <span class="brand-mark">QY</span>
-        <span>Quan (Ethan) Yuan's Homepage</span>
+        <img src="assets/favicon.svg" class="brand-mark" width="54" height="46" alt="" />
+        <span>Quan Yuan</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
@@ -35,60 +36,46 @@
         <span></span>
       </button>
 
-      <nav class="site-nav" id="site-nav" aria-label="CV navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <a href="index.html#intro">Home</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#experience">Experience</a>
         <a href="index.html#projects">Projects</a>
-        <a href="more-about-me.html" class="nav-cta">More About Me</a>
+        <a href="index.html#news">News</a>
+        <a href="cv.html" aria-current="page" class="nav-cv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg>CV</a>
+        <a href="more-about-me.html" class="nav-cta">More About Me <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </nav>
     </header>
 
     <main class="cv-page-shell">
       <aside class="profile-panel" aria-label="Profile">
-        <img class="profile-photo" src="assets/quan-yuan-photo-kyoto.jpg" alt="Quan (Ethan) Yuan portrait" />
-
+        <span class="portrait">
+          <img class="profile-photo" src="assets/quan-yuan-photo-kyoto.jpg" alt="Quan (Ethan) Yuan portrait" />
+        </span>
         <div class="profile-copy">
-          <h1>Quan (Ethan) Yuan</h1>
+          <h2>Quan (Ethan) Yuan</h2>
           <p class="profile-role">Computer Engineering Student @ Northwestern University</p>
+          <a class="location" href="https://www.google.com/maps/place/Evanston,+IL"><span class="contact-icon location-icon" aria-hidden="true"></span>Evanston, IL</a>
         </div>
-
         <ul class="contact-list" aria-label="Contact and profile links">
-          <li>
-            <span class="contact-icon location-icon" aria-hidden="true"></span>
-            <span>
-              <a href="https://www.google.com/maps/place/Evanston,+IL">Evanston, IL</a>
-            </span>
-          </li>
-          <li>
-            <span class="contact-icon email-icon" aria-hidden="true"></span>
-            <a href="mailto:quanyuan2028@u.northwestern.edu">Email</a>
-          </li>
-          <li>
-            <span class="contact-icon instagram-icon" aria-hidden="true"></span>
-            <a href="https://www.instagram.com/ethan_yuan05/">Instagram</a>
-          </li>
-          <li>
-            <span class="contact-icon linkedin-icon" aria-hidden="true"></span>
-            <a href="https://www.linkedin.com/in/quan-yuan-526099337/">LinkedIn</a>
-          </li>
-          <li>
-            <span class="contact-icon github-icon" aria-hidden="true"></span>
-            <a href="https://github.com/quany05">Github</a>
-          </li>
+          <li><a href="mailto:quanyuan2028@u.northwestern.edu" class="email-link"><span class="contact-icon email-icon" aria-hidden="true"></span>Email me</a></li>
+          <li><a href="https://github.com/quany05" aria-label="GitHub" title="GitHub"><span class="contact-icon github-icon" aria-hidden="true"></span></a></li>
+          <li><a href="https://www.linkedin.com/in/quan-yuan-526099337/" aria-label="LinkedIn" title="LinkedIn"><span class="contact-icon linkedin-icon" aria-hidden="true"></span></a></li>
+          <li><a href="https://www.instagram.com/ethan_yuan05/" aria-label="Instagram" title="Instagram"><span class="contact-icon instagram-icon" aria-hidden="true"></span></a></li>
         </ul>
       </aside>
 
       <div class="cv-shell">
         <section class="cv-hero">
-        <h1>Quan (Ethan) Yuan</h1>
-        <p>
-          Computer Engineering student focused on computer vision, robotics, AI, embedded systems, GPU computing, and hands-on
-          hardware/software integration.
-        </p>
-        <div class="intro-actions cv-actions">
-          <a class="button primary" href="assets/quan-yuan-cv.pdf?v=3">Open PDF CV</a>
-          <a class="button ghost" href="mailto:quanyuan2028@u.northwestern.edu">Email</a>
-        </div>
-      </section>
+          <h1>Curriculum Vitae</h1>
+          <p>
+            Computer Engineering student focused on computer vision, robotics, AI, embedded systems, GPU computing, and hands-on
+            hardware/software integration.
+          </p>
+          <div class="intro-actions cv-actions">
+            <a class="button primary" href="assets/quan-yuan-cv.pdf?v=3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg>Open PDF CV</a>
+          </div>
+        </section>
 
       <section class="cv-section">
         <h2>Education</h2>
@@ -223,6 +210,11 @@
       </div>
     </main>
 
-    <script src="script.js?v=5"></script>
+    <footer class="site-footer">
+      <p>© <span id="year"></span> Quan (Ethan) Yuan. Built for GitHub Pages.</p>
+      <a href="#top">Back to top <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    </footer>
+
+    <script src="script.js?v=31"></script>
   </body>
 </html>
