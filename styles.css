@@ -104,7 +104,7 @@ h1, h2, h3 { margin: 0; line-height: 1.16; letter-spacing: -.035em; }
   color: var(--ink);
 }
 
-.brand-mark { width: 51px; height: auto; margin-left: -4px; }
+.brand-mark { width: 42px; height: auto; }
 .site-nav { gap: clamp(18px, 2.45vw, 40px); font-weight: 530; font-size: .96rem; }
 .site-nav a { position: relative; gap: .45em; color: var(--copy); min-height: 40px; }
 .site-nav a:is(.active, [aria-current], :hover) { color: var(--cyan); }
@@ -1199,7 +1199,7 @@ body.modal-open {
   .site-nav a { padding: 4px 10px; min-height: 45px; }
   .site-nav .nav-cta { margin: 8px 0; }
   .site-nav .nav-cv::before, .site-nav .active::after { display: none; }
-  .brand-mark { width: 46px; }
+  .brand-mark { width: 38px; }
   .brand { font-size: 1.14rem; gap: 9px; }
   .hero h1 { font-size: 5.15vw; }
   .hero-inner { padding-block: 46px 72px; }
@@ -1330,7 +1330,7 @@ body.modal-open {
 @media (max-width: 480px) {
   .site-header { padding-inline: 16px; }
   .brand { gap: 6px; font-size: 1.04rem; }
-  .brand-mark { width: 43px; }
+  .brand-mark { width: 35px; }
   .sky-switch button:first-child { width: 48px; }
   .nav-toggle { margin-left: 8px; }
 }
