@@ -392,6 +392,7 @@
 }
 
 .globe-photo {
+  container-type: inline-size;
   position: relative;
   overflow: hidden;
   height: 132px;
@@ -415,19 +416,9 @@
   object-fit: cover;
 }
 
-.globe-note.portrait:not([hidden]) {
-  display: flex;
-  width: 272px;
-}
-
+/* Give tall subjects more room without leaving bars around the photo. */
 .globe-note.portrait .globe-photo {
-  flex: 0 0 42%;
-  height: auto;
-  min-height: 162px;
-}
-
-.globe-note.portrait img {
-  object-fit: contain;
+  height: min(210px, 34dvh);
 }
 
 .globe-caption {
@@ -681,6 +672,8 @@ body:has(.globe-dialog[open]) { overflow: hidden; }
 }
 [data-sun="day"] .globe-caption { color: #235178; }
 [data-sun="day"] .globe-caption :is(strong, .globe-frequency) { color: #0a3057; }
-@media (max-width: 480px) {
-  .place-sun { top: 6px; left: 6px; padding: 4px 7px; font-size: .67rem; }
+/* Keep the day/night label clear of spires on narrow photo cards. */
+@container (max-width: 180px) {
+  .place-sun { top: 5px; left: 5px; padding: 3px 6px; font-size: .67rem; }
+  .place-sun::before { display: none; }
 }

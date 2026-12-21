@@ -250,10 +250,6 @@
   min-height: 0;
 }
 
-.country-note.portrait img {
-  object-fit: contain;
-}
-
 .country-note .globe-caption {
   padding: clamp(15px, 1.7vw, 22px);
   line-height: 1.45;
@@ -344,6 +340,16 @@
     height: auto;
   }
 
+  /* Keep tall landmarks in frame on wide, side-by-side cards. */
+  .country-note.portrait .globe-photo {
+    max-width: 174px;
+  }
+
+  /* Keep both ends of a wide scene visible on narrow phones. */
+  .country-note.wide .globe-photo {
+    min-width: min(53%, 154px);
+  }
+
   .country-note .globe-caption {
     flex: 1;
     padding: 14px;
@@ -375,6 +381,18 @@
     padding: 10px;
     font-size: 0.76rem;
   }
+}
+
+/* Leave enough height for the photo on shorter laptop screens. */
+@media (min-width: 900px) and (max-height: 780px) {
+  .country-note .globe-caption {
+    padding: 11px 16px;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .country-note strong { font-size: 1.3rem; }
+  .country-note .globe-frequency { margin-top: 8px; padding-top: 8px; }
 }
 
 @media (max-height: 650px) {

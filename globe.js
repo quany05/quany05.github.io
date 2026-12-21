@@ -69,8 +69,14 @@
       if (weight <= 0.0 || bounds.z <= 0.0) return base;
       vec2 local = vec2(fract(uv.x - bounds.x), uv.y - bounds.y) / bounds.zw;
       vec2 edge = min(local, 1.0 - local);
+      if (bounds.z == 1.0) edge.x = 1.0;
+      if (bounds.y == 0.0) edge.y = 1.0 - local.y;
+      if (bounds.y + bounds.w == 1.0) edge.y = local.y;
       float mask = smoothstep(0.0, feather, min(edge.x, edge.y));
-      return mix(base, vec4(texture(photo, local, -0.28).rgb, 1.0), weight * mask);
+      // Empty tiles have zero alpha. Interpolate against the coarser layer
+      // without adding black edges when a neighbouring tile is still loading.
+      vec4 sampleColor = texture(photo, local, -0.28);
+      return base * (1.0 - weight * mask * sampleColor.a) + weight * mask * sampleColor;
     }
 
     void main() {

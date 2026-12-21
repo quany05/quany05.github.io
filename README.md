@@ -92,6 +92,12 @@ The globe, photo previews and country maps always use live sunlight. `daylight.j
 
 The homepage shows a fixed view of North America. Its Evanston marker links to Google Maps. Explore Travel Globe opens the interactive viewer on demand. The checked-in files `assets/horizon.webp`, `assets/horizon-day.webp`, `assets/stars.webp` and `assets/globe-preview.webp` work directly on GitHub Pages. To regenerate the artwork from the globe's local NASA textures, run `node scripts/render-horizon.js` with the optional Node package `sharp` available. The pin in `styles.css` uses the artwork coordinates documented in the script.
 
+The globe uses small WebP previews from `assets/landmarks/`. All current locations have `hd: true` in `landmarks.js`. The country dialog loads the matching file from `assets/landmarks/hd/` after the selection settles. Both views fill the photo area. Use `position` to set the crop focus and `portrait: true` for a taller desktop preview. When replacing a photo, update both sizes, the version in its image URL and the photo credits.
+
+The globe uses local EOxCloudless 2024 previews at two resolutions. The files follow `assets/globe-tiles/{columns}/{row}-{column}.webp`, numbered from the northwest corner of the world. Each 1024-pixel tile spans 360° divided by the column count in both directions. The 8 × 4 and 32 × 16 grids cover the entire globe independently of the travel pins. At closer zoom levels, the browser requests additional EOX WGS84 tiles from the center out. Missing tiles leave the underlying view visible.
+
+To rebuild the previews, run `node scripts/build-globe-tiles.js <source-directory>` with `sharp` available. The source directory contains a 16 × 8 grid of 2048 × 2048 JPEGs named `{column}-{row}.jpg` from the EOX WMS layer `s2cloudless-2024` in EPSG:4326. Column 0 starts at 180° W, row 0 starts at 90° N, and each square spans 22.5°. See [imagery credits](assets/landmarks/credits.html) for the source and license.
+
 ## Notes
 
 This site is intentionally dependency-free: plain HTML, CSS, and JavaScript. That keeps it simple to preview locally and easy to publish on GitHub Pages.

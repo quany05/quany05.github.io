@@ -57,6 +57,7 @@ const visitedCities = [
   { name: "Boston", lat: 42.3601, lon: -71.0589, country: "united-states", color: "blue", note: "July 2016" },
   { name: "New Haven", lat: 41.3083, lon: -72.9279, country: "united-states", color: "blue", note: "July 2016" },
   { name: "New York", lat: 40.7128, lon: -74.0060, country: "united-states", color: "blue", note: "July 2016" },
+  { name: "Philadelphia", lat: 39.9526, lon: -75.1652, country: "united-states", color: "blue", note: "July 2016" },
   { name: "Salt Lake City", lat: 40.7608, lon: -111.8910, country: "united-states", color: "blue", note: "July 2016" },
   { name: "Las Vegas", lat: 36.1716, lon: -115.1391, country: "united-states", color: "blue", note: "July 2016" },
   { name: "Los Angeles", lat: 34.0522, lon: -118.2437, country: "united-states", color: "orange", note: "Aug 2016, Mar 2026" },
